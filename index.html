@@ -36,8 +36,11 @@
             z-index: 10; 
             transition: 0.3s; 
         }
-        .logo { 
-            font-size: 22px; 
+                .logo { 
+            font-size: 26px; /* Сделали больше */
+            justify-content: center; /* Выровняли по центру */
+            padding: 0 0 32px 0; 
+            /* ... остальное оставь как есть ... */ 
             font-weight: 800; 
             color: var(--text-main); 
             padding: 0 12px 24px 12px; 
@@ -57,26 +60,24 @@
             background: transparent; 
             border: none; 
             width: 100%; 
-            text-align: left; 
-            padding: 12px 16px; 
-            font-size: 15px; /* Чуть увеличили шрифт */
+            padding: 16px 20px; /* Сделали кнопки выше (было 12px) */
+            font-size: 17px; /* Увеличили шрифт (было 15px) */
             font-weight: 600; 
             color: var(--text-muted); 
             cursor: pointer; 
             display: flex; 
             align-items: center; 
-            gap: 12px; 
+            justify-content: center; /* Выровняли текст по центру */
             transition: all 0.2s ease; 
             border-radius: var(--radius-md); 
-            margin-bottom: 4px; 
+            margin-bottom: 6px; /* Чуть больше расстояния между кнопками */
         }
         .nav-btn:hover { 
             background-color: var(--bg-hover); 
             color: var(--text-main); 
-            transform: translateX(4px); /* Кнопка чуть сдвигается вправо при наведении */
+            transform: translateY(-2px); /* При наведении кнопка чуть подпрыгивает вверх */
         }
         .nav-btn.active { 
-            /* Убираем ядовитую заливку, делаем мягкий фон */
             background-color: rgba(99, 102, 241, 0.12); 
             color: var(--primary); 
             font-weight: 700;
