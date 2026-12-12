@@ -25,14 +25,62 @@
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
         body { background-color: var(--bg-body); color: var(--text-main); display: flex; height: 100vh; overflow: hidden; font-size: 15px; transition: 0.3s; }
 
-        /* --- БОКОВОЕ МЕНЮ --- */
-        .sidebar { width: 260px; background-color: var(--bg-sidebar); border-right: 1px solid var(--border-color); display: flex; flex-direction: column; padding: 24px 16px; z-index: 10; transition: 0.3s; }
-        .logo { font-size: 20px; font-weight: 800; color: var(--text-main); padding: 0 12px 24px 12px; display: flex; align-items: center; gap: 10px; letter-spacing: -0.5px; }
-        .logo span { color: var(--primary); }
-        .nav-btn { background: none; border: none; width: 100%; text-align: left; padding: 12px 16px; font-size: 14px; font-weight: 600; color: var(--text-muted); cursor: pointer; display: flex; align-items: center; gap: 12px; transition: all 0.2s; border-radius: var(--radius-md); margin-bottom: 4px; }
-        .nav-btn:hover { background-color: var(--bg-hover); color: var(--text-main); }
-        .nav-btn.active { background-color: var(--primary); color: #fff; box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3); }
-        .nav-spacer { flex: 1; }
+        /* --- БОКОВОЕ МЕНЮ (МОДЕРН) --- */
+        .sidebar { 
+            width: 260px; 
+            background-color: var(--bg-sidebar); 
+            border-right: 1px solid var(--border-color); 
+            display: flex; 
+            flex-direction: column; 
+            padding: 24px 12px; /* Сделали отступы чуть меньше по бокам */
+            z-index: 10; 
+            transition: 0.3s; 
+        }
+        .logo { 
+            font-size: 22px; 
+            font-weight: 800; 
+            color: var(--text-main); 
+            padding: 0 12px 24px 12px; 
+            display: flex; 
+            align-items: center; 
+            gap: 10px; 
+            letter-spacing: -0.5px; 
+        }
+        .logo span { 
+            color: var(--primary); 
+            /* Делаем надпись PRO с небольшим градиентом */
+            background: linear-gradient(135deg, var(--primary) 0%, #a855f7 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .nav-btn { 
+            background: transparent; 
+            border: none; 
+            width: 100%; 
+            text-align: left; 
+            padding: 12px 16px; 
+            font-size: 15px; /* Чуть увеличили шрифт */
+            font-weight: 600; 
+            color: var(--text-muted); 
+            cursor: pointer; 
+            display: flex; 
+            align-items: center; 
+            gap: 12px; 
+            transition: all 0.2s ease; 
+            border-radius: var(--radius-md); 
+            margin-bottom: 4px; 
+        }
+        .nav-btn:hover { 
+            background-color: var(--bg-hover); 
+            color: var(--text-main); 
+            transform: translateX(4px); /* Кнопка чуть сдвигается вправо при наведении */
+        }
+        .nav-btn.active { 
+            /* Убираем ядовитую заливку, делаем мягкий фон */
+            background-color: rgba(99, 102, 241, 0.12); 
+            color: var(--primary); 
+            font-weight: 700;
+        }
 
         /* --- ОСНОВНАЯ ОБЛАСТЬ --- */
         .main-wrapper { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
@@ -231,7 +279,10 @@
         <button class="nav-btn" onclick="switchTab('components', this)">🥣 Компоненты</button>
         <button class="nav-btn" onclick="switchTab('products', this)">🎂 Изделия</button>
         <button class="nav-btn" onclick="switchTab('orders', this)">📊 Заказы</button>
-        <div class="nav-spacer"></div>
+                <div class="nav-spacer" style="flex: 1;"></div>
+        <div style="border-top: 1px solid var(--border-color); padding-top: 16px; margin-top: 16px;">
+            <button class="nav-btn" onclick="switchTab('settings', this)">⚙️ Настройки</button>
+        </div>
         <button class="nav-btn" onclick="switchTab('settings', this)">⚙️ Настройки</button>
     </aside>
 
