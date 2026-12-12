@@ -574,13 +574,28 @@
         let tempComposition = []; let tempProdComposition = []; let currentShoppingCart = {};
                 let editItemId = null; 
         let showAllOrders = false; 
-
+        let unsubscribe = null;
         // --- СОХРАНЕНИЕ ---
-        function saveData() {
+                function saveData() {
+            // Оставляем локальное сохранение на всякий случай
             localStorage.setItem('cp_ingredients', JSON.stringify(ingredients));
             localStorage.setItem('cp_components', JSON.stringify(components));
             localStorage.setItem('cp_products', JSON.stringify(products));
             localStorage.setItem('cp_orders', JSON.stringify(orders));
+            
+            // Отправляем в Firebase
+            const user = auth.currentUser;
+            if (user) {
+                db.collection('users').doc(user.uid).set({
+                    ingredients: ingredients,
+                    components: components,
+                    products: products,
+                    orders: orders
+                }).catch((error) => {
+                    console.error("Ошибка сохранения: ", error);
+                    showToast('Ошибка сохранения в облако', 'error');
+                });
+            }
             renderAll();
         }
 
@@ -1371,7 +1386,7 @@
         }
 
         // Проверка статуса входа при загрузке
-        auth.onAuthStateChanged(user => {
+                auth.onAuthStateChanged(user => {
             const authScreen = document.getElementById('auth-screen');
             const mainWrapper = document.querySelector('.main-wrapper');
             const sidebar = document.querySelector('.sidebar');
@@ -1382,12 +1397,48 @@
                 mainWrapper.style.display = 'flex';
                 if(sidebar) sidebar.style.display = 'flex';
                 document.getElementById('auth-error').style.display = 'none';
-                renderAll(); // Перерисовываем данные
+                
+                // Отписываемся от старых слушателей, если они были
+                if (unsubscribe) unsubscribe();
+
+                // Подключаемся к базе данных пользователя в реальном времени
+                unsubscribe = db.collection('users').doc(user.uid).onSnapshot(doc => {
+                    if (doc.exists) {
+                        const data = doc.data();
+                        ingredients = data.ingredients || [];
+                        components = data.components || [];
+                        products = data.products || [];
+                        orders = data.orders || [];
+                    } else {
+                        // Если в облаке пусто, проверяем локальную память (первый вход)
+                        const localIng = JSON.parse(localStorage.getItem('cp_ingredients')) || [];
+                        if (localIng.length > 0) {
+                            ingredients = localIng;
+                            components = JSON.parse(localStorage.getItem('cp_components')) || [];
+                            products = JSON.parse(localStorage.getItem('cp_products')) || [];
+                            orders = JSON.parse(localStorage.getItem('cp_orders')) || [];
+                            
+                            // Переносим старые данные в облако
+                            saveData();
+                            showToast('Данные успешно перенесены в облако!');
+                        }
+                    }
+                    renderAll(); // Обновляем интерфейс
+                }, error => {
+                    console.error("Ошибка синхронизации: ", error);
+                    showToast('Ошибка синхронизации с облаком', 'error');
+                });
+
             } else {
                 // Пользователь вышел
                 authScreen.style.display = 'flex';
                 mainWrapper.style.display = 'none';
                 if(sidebar) sidebar.style.display = 'none';
+                
+                if (unsubscribe) {
+                    unsubscribe();
+                    unsubscribe = null;
+                }
             }
         });
         document.getElementById('order-date').valueAsDate = new Date();
