@@ -175,8 +175,9 @@
         label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 8px; color: var(--text-muted); }
         input, select, textarea { width: 100%; padding: 14px 16px; border: 1px solid var(--border-color); border-radius: var(--radius-md); font-size: 15px; outline: none; background: var(--bg-input); color: var(--text-main); transition: 0.2s; font-family: inherit; }
         input:focus, select:focus { border-color: var(--primary); background: var(--bg-card); box-shadow: var(--shadow-glow); }
-                .row { display: flex; gap: 16px; } 
-        .row > div { flex: 1; min-width: 0; }
+                 /* Используем Grid для идеального деления 50/50 */
+        .row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; } 
+        .row > div { min-width: 0; }
         .row input, .row select { width: 100%; box-sizing: border-box; }
 
         /* --- СОСТАВ --- */
@@ -240,7 +241,7 @@
             .dashboard-grid, .item-grid { grid-template-columns: 1fr; gap: 16px; }
 
             /* Формы */
-            .row { flex-direction: column; gap: 0; }
+            .row { grid-template-columns: 1fr; gap: 0; }
             .form-group { margin-bottom: 16px; }
             input, select, textarea { font-size: 16px; } /* 16px не дает iPhone зумить при нажатии */
 
