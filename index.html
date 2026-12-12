@@ -749,6 +749,7 @@
                 if(id) {
                     const item = ingredients.find(i => i.id === id);
                     document.getElementById('ing-name').value = item.name;
+                    document.getElementById('ing-brand').value = item.brand || '';
                     document.getElementById('ing-category').value = item.category;
                     document.getElementById('ing-price').value = item.price;
                     document.getElementById('ing-weight').value = item.weight;
@@ -756,6 +757,7 @@
                     document.getElementById('ing-stock').value = item.stock;
                 } else {
                     document.getElementById('ing-name').value = '';
+                    document.getElementById('ing-brand').value = '';
                     document.getElementById('ing-price').value = '';
                     document.getElementById('ing-weight').value = '';
                     document.getElementById('ing-stock').value = '';
