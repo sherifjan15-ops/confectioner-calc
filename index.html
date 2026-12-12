@@ -175,7 +175,9 @@
         label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 8px; color: var(--text-muted); }
         input, select, textarea { width: 100%; padding: 14px 16px; border: 1px solid var(--border-color); border-radius: var(--radius-md); font-size: 15px; outline: none; background: var(--bg-input); color: var(--text-main); transition: 0.2s; font-family: inherit; }
         input:focus, select:focus { border-color: var(--primary); background: var(--bg-card); box-shadow: var(--shadow-glow); }
-        .row { display: flex; gap: 16px; } .row > div { flex: 1; }
+                .row { display: flex; gap: 16px; } 
+        .row > div { flex: 1; min-width: 0; }
+        .row input, .row select { width: 100%; box-sizing: border-box; }
 
         /* --- СОСТАВ --- */
         .composition-box { background: var(--bg-body); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 20px; margin-bottom: 24px; }
