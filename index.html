@@ -889,7 +889,10 @@
                 c.innerHTML = f.map(i => `
                     <div class="item-card">
                         <div class="item-header">
-                            <div><div class="item-title">${i.name}</div><div class="item-subtitle">${i.category} | Упаковка: ${i.price} ₽ / ${i.weight} ${i.unit}</div></div>
+                            <div>
+                                <div class="item-title">${i.name}</div>
+                                <div class="item-subtitle">${i.brand ? '<b>' + i.brand + '</b> | ' : ''}${i.category} | Упаковка: ${i.price} ₽ / ${i.weight} ${i.unit}</div>
+                            </div>
                             <div class="item-price">${i.pricePerUnit.toFixed(3)} ₽</div>
                         </div>
                         <div class="stock-badge" style="color: ${i.stock > 0 ? 'var(--success)' : 'var(--danger)'}; display: flex; justify-content: space-between; align-items: center;">
@@ -899,8 +902,8 @@
                     </div>`).join('');
             } else {
                 c.className = 'table-container';
-                c.innerHTML = `<table class="table-view"><tr><th>Название</th><th>Категория</th><th>Упаковка</th><th>Цена за ед.</th><th>Остаток</th><th></th></tr>` + 
-                f.map(i => `<tr><td><b>${i.name}</b></td><td>${i.category}</td><td>${i.price} ₽ / ${i.weight} ${i.unit}</td><td style="color:var(--primary); font-weight:700;">${i.pricePerUnit.toFixed(3)} ₽</td><td style="color:${i.stock > 0 ? 'var(--success)' : 'var(--danger)'}; font-weight:700;">${i.stock.toFixed(1)} ${i.unit}</td><td><button class="secondary small" onclick="openPurchaseModal('${i.id}')">📦</button> <button class="secondary small" onclick="openDrawer('ingredient', '${i.id}')">✎</button> <button class="danger small" onclick="deleteIngredient('${i.id}')">✕</button></td></tr>`).join('') + `</table>`;
+                c.innerHTML = `<table class="table-view"><tr><th>Название</th><th>Бренд</th><th>Категория</th><th>Упаковка</th><th>Цена за ед.</th><th>Остаток</th><th></th></tr>` + 
+                f.map(i => `<tr><td><b>${i.name}</b></td><td>${i.brand || '—'}</td><td>${i.category}</td><td>${i.price} ₽ / ${i.weight} ${i.unit}</td><td style="color:var(--primary); font-weight:700;">${i.pricePerUnit.toFixed(3)} ₽</td><td style="color:${i.stock > 0 ? 'var(--success)' : 'var(--danger)'}; font-weight:700;">${i.stock.toFixed(1)} ${i.unit}</td><td><button class="secondary small" onclick="openPurchaseModal('${i.id}')">📦</button> <button class="secondary small" onclick="openDrawer('ingredient', '${i.id}')">✎</button> <button class="danger small" onclick="deleteIngredient('${i.id}')">✕</button></td></tr>`).join('') + `</table>`;
             }
         }
 
