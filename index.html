@@ -520,7 +520,25 @@
     <div id="print-section"></div>
     <div class="toast-container" id="toast-container"></div>
 
+       <!-- Подключение Firebase -->
+    <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore-compat.js"></script> 
     <script>
+             // --- НАСТРОЙКА FIREBASE ---
+        const firebaseConfig = {
+            apiKey: "AIzaSyDWRETZafi4fjqRFPChhn83-5OQ9uYFfjw",
+            authDomain: "confectioner-pro.firebaseapp.com",
+            projectId: "confectioner-pro",
+            storageBucket: "confectioner-pro.firebasestorage.app",
+            messagingSenderId: "235702811572",
+            appId: "1:235702811572:web:2cbc5ddc5c6d83650bd0e1"
+        };
+        
+        // Включаем Firebase
+        firebase.initializeApp(firebaseConfig);
+        const auth = firebase.auth();
+        const db = firebase.firestore();   
         // --- ДАННЫЕ ---
         let ingredients = JSON.parse(localStorage.getItem('cp_ingredients')) || [];
         let components = JSON.parse(localStorage.getItem('cp_components')) || [];
