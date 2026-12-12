@@ -471,9 +471,13 @@
             
             <!-- Форма Ингредиента -->
             <div id="drawer-ingredient-form" class="drawer-section">
+                                <div class="row">
+                    <div class="form-group"><label>Название *</label><input type="text" id="ing-name" placeholder="Например: Масло сливочное"></div>
+                    <div class="form-group"><label>Бренд</label><input type="text" id="ing-brand" placeholder="Например: Простоквашино"></div>
+                </div>
                 <div class="row">
-                    <div class="form-group"><label>Название *</label><input type="text" id="ing-name" placeholder="Например: Шоколад"></div>
                     <div class="form-group"><label>Категория</label><select id="ing-category"><option value="мука">Мука</option><option value="шоколад">Шоколад</option><option value="молочка">Молочка</option><option value="упаковка">Упаковка</option><option value="прочее">Прочее</option></select></div>
+                    <div class="form-group"></div>
                 </div>
                 <div class="row">
                     <div class="form-group"><label>Цена упаковки (₽) *</label><input type="number" id="ing-price" placeholder="0"></div>
@@ -820,6 +824,7 @@
         // --- ИНГРЕДИЕНТЫ ---
         function saveIngredient() {
             const name = document.getElementById('ing-name').value.trim();
+            const brand = document.getElementById('ing-brand').value.trim();
             const category = document.getElementById('ing-category').value;
             const price = parseFloat(document.getElementById('ing-price').value);
             const weight = parseFloat(document.getElementById('ing-weight').value);
@@ -828,11 +833,11 @@
             
             if (!name || !price || !weight) return showToast('Заполните обязательные поля', 'error');
             
-            if (editItemId) {
+                        if (editItemId) {
                 const item = ingredients.find(i => i.id === editItemId);
-                Object.assign(item, { name, category, price, weight, unit, stock, pricePerUnit: price / weight });
+                Object.assign(item, { name, brand, category, price, weight, unit, stock, pricePerUnit: price / weight });
             } else {
-                ingredients.push({ id: Date.now().toString(), name, category, price, weight, unit, stock, pricePerUnit: price / weight });
+                ingredients.push({ id: Date.now().toString(), name, brand, category, price, weight, unit, stock, pricePerUnit: price / weight });
             }
             saveData(); closeDrawer(); showToast('Сохранено');
         }
