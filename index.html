@@ -1330,7 +1330,66 @@
         document.documentElement.setAttribute('data-theme', savedTheme);
         const themeSelect = document.getElementById('theme-select');
         if (themeSelect) themeSelect.value = savedTheme;
+        // --- ЛОГИКА АВТОРИЗАЦИИ ---
+        function showError(msg) {
+            const el = document.getElementById('auth-error');
+            el.style.display = 'block';
+            el.innerText = msg;
+        }
 
+        function loginUser() {
+            const email = document.getElementById('auth-email').value;
+            const password = document.getElementById('auth-password').value;
+            if(!email || !password) return showError('Введите email и пароль');
+            
+            document.getElementById('btn-login').innerText = 'Загрузка...';
+            auth.signInWithEmailAndPassword(email, password)
+                .catch(err => {
+                    showError('Ошибка входа: неверный email или пароль');
+                    document.getElementById('btn-login').innerText = 'Войти';
+                });
+        }
+
+        function registerUser() {
+            const email = document.getElementById('auth-email').value;
+            const password = document.getElementById('auth-password').value;
+            if(!email || !password) return showError('Введите email и пароль');
+            if(password.length < 6) return showError('Пароль должен быть не менее 6 символов');
+            
+            document.getElementById('btn-register').innerText = 'Создание...';
+            auth.createUserWithEmailAndPassword(email, password)
+                .catch(err => {
+                    showError('Ошибка: ' + err.message);
+                    document.getElementById('btn-register').innerText = 'Зарегистрироваться';
+                });
+        }
+
+        function logoutUser() {
+            if(confirm('Выйти из аккаунта?')) {
+                auth.signOut();
+            }
+        }
+
+        // Проверка статуса входа при загрузке
+        auth.onAuthStateChanged(user => {
+            const authScreen = document.getElementById('auth-screen');
+            const mainWrapper = document.querySelector('.main-wrapper');
+            const sidebar = document.querySelector('.sidebar');
+            
+            if (user) {
+                // Пользователь вошел
+                authScreen.style.display = 'none';
+                mainWrapper.style.display = 'flex';
+                if(sidebar) sidebar.style.display = 'flex';
+                document.getElementById('auth-error').style.display = 'none';
+                renderAll(); // Перерисовываем данные
+            } else {
+                // Пользователь вышел
+                authScreen.style.display = 'flex';
+                mainWrapper.style.display = 'none';
+                if(sidebar) sidebar.style.display = 'none';
+            }
+        });
         document.getElementById('order-date').valueAsDate = new Date();
         renderAll();
     </script>
