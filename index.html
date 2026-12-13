@@ -210,6 +210,11 @@
         @media (max-width: 1024px) {
             .search-box { width: 250px; }
             .sidebar { width: 220px; }
+            
+            /* Таблица будет скроллиться вбок на планшетах, а не сжиматься */
+            .table-container { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+            .table-view { min-width: 800px; } 
+            .table-view th, .table-view td { white-space: nowrap; } /* Текст не будет переноситься на новую строку */
         }
 
         @media (max-width: 768px) {
@@ -482,7 +487,7 @@
                 <div class="row">
                     <div class="form-group"><label>Цена упаковки (₽) *</label><input type="number" id="ing-price" placeholder="0"></div>
                     <div class="form-group"><label>Вес упаковки *</label><input type="number" id="ing-weight" placeholder="0"></div>
-                    <div class="form-group"><label>Единица *</label><select id="ing-unit"><option value="г">г</option><option value="кг">кг</option><option value="мл">мл</option><option value="л">л</option><option value="шт">шт</option></select></div>
+                    <div class="form-group"><label>Единица *</label><select id="ing-unit"><option value="г">грамм</option><option value="кг">кг</option><option value="мл">мл</option><option value="л">л</option><option value="шт">шт</option></select></div>
                 </div>
                 <div class="form-group"><label>Остаток на складе (в тех же единицах)</label><input type="number" id="ing-stock" placeholder="0"></div>
                 <button class="primary" onclick="saveIngredient()" style="width: 100%; margin-top: 16px;">Сохранить</button>
