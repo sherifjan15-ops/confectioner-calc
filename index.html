@@ -2,12 +2,11 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Confectioner PRO</title>
     <link rel="icon" type="image/png" href="icon.png">      
     <link rel="apple-touch-icon" href="icon.png">
     <style>
-        /* --- СОВРЕМЕННЫЙ ДИЗАЙН (ИНДИГО) --- */
         :root {
             --bg-body: #f8fafc; --bg-sidebar: #ffffff; --bg-card: #ffffff; --bg-input: #f1f5f9; --bg-hover: #f8fafc;
             --text-main: #0f172a; --text-muted: #64748b; --text-light: #94a3b8;
@@ -22,86 +21,28 @@
             --text-main: #f8fafc; --text-muted: #94a3b8; --text-light: #64748b; --border-color: #334155;
         }
         [data-theme="kraft"] {
-            --bg-body: #f4ecd8; /* Цвет крафт-бумаги */
-            --bg-sidebar: #ebdcc5; /* Панель чуть темнее */
-            --bg-card: #fcf8f2; /* Карточки почти белые, но с теплым оттенком */
-            --bg-input: #e8d8bc; /* Поля ввода */
-            --bg-hover: #dfceb0;
-            --text-main: #2c2218; /* Темно-коричневый (как текст на лого) */
-            --text-muted: #7a6753; /* Светло-коричневый */
-            --text-light: #a6937f;
-            --border-color: #d6c5ab;
-            --primary: #8b5a2b; /* Кофейный цвет для акцентов */
-            --primary-hover: #6d451f;
-            --shadow-sm: 0 1px 3px rgba(44, 34, 24, 0.08);
-            --shadow-md: 0 4px 6px -1px rgba(44, 34, 24, 0.08);
+            --bg-body: #f4ecd8; --bg-sidebar: #ebdcc5; --bg-card: #fcf8f2; --bg-input: #e8d8bc; --bg-hover: #dfceb0;
+            --text-main: #2c2218; --text-muted: #7a6753; --text-light: #a6937f; --border-color: #d6c5ab;
+            --primary: #8b5a2b; --primary-hover: #6d451f;
+            --shadow-sm: 0 1px 3px rgba(44, 34, 24, 0.08); --shadow-md: 0 4px 6px -1px rgba(44, 34, 24, 0.08);
             --shadow-lg: 0 10px 15px -3px rgba(44, 34, 24, 0.08);
         }
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
         body { background-color: var(--bg-body); color: var(--text-main); display: flex; height: 100vh; overflow: hidden; font-size: 15px; transition: 0.3s; }
 
-        /* --- БОКОВОЕ МЕНЮ (МОДЕРН) --- */
-        .sidebar { 
-            width: 260px; 
-            background-color: var(--bg-sidebar); 
-            border-right: 1px solid var(--border-color); 
-            display: flex; 
-            flex-direction: column; 
-            padding: 24px 12px; /* Сделали отступы чуть меньше по бокам */
-            z-index: 10; 
-            transition: 0.3s; 
-        }
-                .logo { 
-            font-size: 26px; /* Сделали больше */
-            justify-content: center; /* Выровняли по центру */
-            padding: 0 0 32px 0; 
-            /* ... остальное оставь как есть ... */ 
-            font-weight: 800; 
-            color: var(--text-main); 
-            padding: 0 12px 24px 12px; 
-            display: flex; 
-            align-items: center; 
-            gap: 10px; 
-            letter-spacing: -0.5px; 
-        }
-        .logo span { 
-            color: var(--primary); 
-            /* Делаем надпись PRO с небольшим градиентом */
-            background: linear-gradient(135deg, var(--primary) 0%, #a855f7 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-        .nav-btn { 
-            background: transparent; 
-            border: none; 
-            width: 100%; 
-            padding: 16px 20px; /* Сделали кнопки выше (было 12px) */
-            font-size: 17px; /* Увеличили шрифт (было 15px) */
-            font-weight: 600; 
-            color: var(--text-muted); 
-            cursor: pointer; 
-            display: flex; 
-            align-items: center; 
-            justify-content: center; /* Выровняли текст по центру */
-            transition: all 0.2s ease; 
-            border-radius: var(--radius-md); 
-            margin-bottom: 6px; /* Чуть больше расстояния между кнопками */
-        }
-        .nav-btn:hover { 
-            background-color: var(--bg-hover); 
-            color: var(--text-main); 
-            transform: translateY(-2px); /* При наведении кнопка чуть подпрыгивает вверх */
-        }
-        .nav-btn.active { 
-            background-color: rgba(99, 102, 241, 0.12); 
-            color: var(--primary); 
-            font-weight: 700;
-        }
+        /* --- БОКОВОЕ МЕНЮ --- */
+        .sidebar { width: 260px; background-color: var(--bg-sidebar); border-right: 1px solid var(--border-color); display: flex; flex-direction: column; padding: 24px 12px; z-index: 10; transition: 0.3s; }
+        .logo { font-size: 26px; justify-content: center; padding: 0 0 32px 0; font-weight: 800; color: var(--text-main); display: flex; align-items: center; gap: 10px; letter-spacing: -0.5px; }
+        .logo span { color: var(--primary); background: linear-gradient(135deg, var(--primary) 0%, #a855f7 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .nav-btn { background: transparent; border: none; width: 100%; padding: 16px 20px; font-size: 17px; font-weight: 600; color: var(--text-muted); cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.2s ease; border-radius: var(--radius-md); margin-bottom: 6px; }
+        .nav-btn:hover { background-color: var(--bg-hover); color: var(--text-main); transform: translateY(-2px); }
+        .nav-btn.active { background-color: rgba(99, 102, 241, 0.12); color: var(--primary); font-weight: 700; }
 
         /* --- ОСНОВНАЯ ОБЛАСТЬ --- */
         .main-wrapper { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
         .top-header { height: 72px; background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border-color); display: flex; align-items: center; justify-content: space-between; padding: 0 32px; z-index: 5; }
         [data-theme="dark"] .top-header { background: rgba(30, 41, 59, 0.8); }
+        [data-theme="kraft"] .top-header { background: rgba(235, 220, 197, 0.8); }
         .search-box { position: relative; width: 350px; }
         .search-box input { width: 100%; padding: 10px 16px 10px 40px; border: 1px solid var(--border-color); border-radius: 100px; background: var(--bg-input); color: var(--text-main); font-size: 14px; outline: none; transition: 0.2s; }
         .search-box input:focus { border-color: var(--primary); box-shadow: var(--shadow-glow); background: var(--bg-card); }
@@ -149,12 +90,12 @@
         .item-title { font-size: 18px; font-weight: 700; margin-bottom: 4px; }
         .item-subtitle { font-size: 13px; color: var(--text-muted); font-weight: 500; }
         .item-price { font-weight: 700; color: var(--primary); font-size: 16px; white-space: nowrap; background: rgba(99,102,241,0.1); padding: 4px 10px; border-radius: 100px; }
-        .stock-badge { font-size: 13px; font-weight: 600; margin-top: auto; padding-top: 12px; border-top: 1px dashed var(--border-color); display: inline-flex; align-items: center; gap: 6px; }
+        .stock-badge { font-size: 13px; font-weight: 600; margin-top: auto; padding-top: 12px; border-top: 1px dashed var(--border-color); display: flex; align-items: center; justify-content: space-between; }
 
         /* --- ТАБЛИЧНЫЙ ВИД --- */
-        .table-container { background: var(--bg-card); border-radius: var(--radius-xl); border: 1px solid var(--border-color); overflow: hidden; box-shadow: var(--shadow-md); }
-        .table-view { width: 100%; border-collapse: collapse; }
-        .table-view th, .table-view td { padding: 16px 24px; text-align: left; border-bottom: 1px solid var(--border-color); font-size: 14px; }
+        .table-container { background: var(--bg-card); border-radius: var(--radius-xl); border: 1px solid var(--border-color); overflow: hidden; box-shadow: var(--shadow-md); width: 100%; max-width: 100vw; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+        .table-view { width: 100%; border-collapse: collapse; min-width: 600px; }
+        .table-view th, .table-view td { padding: 16px 24px; text-align: left; border-bottom: 1px solid var(--border-color); font-size: 14px; white-space: nowrap; }
         .table-view th { background: var(--bg-input); font-weight: 600; color: var(--text-muted); font-size: 12px; text-transform: uppercase; }
         .table-view tr:last-child td { border-bottom: none; }
         .table-view tr:hover td { background: var(--bg-hover); }
@@ -175,9 +116,7 @@
         label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 8px; color: var(--text-muted); }
         input, select, textarea { width: 100%; padding: 14px 16px; border: 1px solid var(--border-color); border-radius: var(--radius-md); font-size: 15px; outline: none; background: var(--bg-input); color: var(--text-main); transition: 0.2s; font-family: inherit; }
         input:focus, select:focus { border-color: var(--primary); background: var(--bg-card); box-shadow: var(--shadow-glow); }
-                 /* Используем Grid для идеального деления 50/50 */
-        .row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-         #order-date { max-width: 170px; } /* Уменьшаем длину календаря */
+        .row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; } 
         .row > div { min-width: 0; }
         .row input, .row select { width: 100%; box-sizing: border-box; }
 
@@ -206,60 +145,38 @@
         .label-title { font-size: 20px; font-weight: bold; text-align: center; margin-bottom: 10px; text-transform: uppercase; }
         .label-subtitle { font-size: 13px; text-align: center; margin-bottom: 15px; border-bottom: 1px solid #000; padding-bottom: 10px; }
         .label-section { margin-bottom: 8px; }
-                /* --- АДАПТИВ ДЛЯ ТЕЛЕФОНОВ И ПЛАНШЕТОВ --- */
+
+        /* --- АДАПТИВ --- */
         @media (max-width: 1024px) {
             .search-box { width: 250px; }
             .sidebar { width: 220px; }
-            
-            /* Таблица будет скроллиться вбок на планшетах, а не сжиматься */
             .table-container { overflow-x: auto; -webkit-overflow-scrolling: touch; }
             .table-view { min-width: 800px; } 
-            .table-view th, .table-view td { white-space: nowrap; } /* Текст не будет переноситься на новую строку */
+            .table-view th, .table-view td { white-space: nowrap; }
         }
-
         @media (max-width: 768px) {
             html, body { overflow-x: hidden; width: 100%; max-width: 100vw; }
             body { flex-direction: column; height: auto; overflow-y: auto; }
-
-            /* Боковое меню превращается в верхнюю строку */
-            .sidebar {
-                width: 100%; height: auto; padding: 10px 16px;
-                flex-direction: row; overflow-x: auto; white-space: nowrap;
-                border-right: none; border-bottom: 1px solid var(--border-color);
-                align-items: center; gap: 8px;
-            }
-            .logo { display: none; } /* Скрываем лого, чтобы не мешало */
+            .sidebar { width: 100%; height: auto; padding: 10px 16px; flex-direction: row; overflow-x: auto; white-space: nowrap; border-right: none; border-bottom: 1px solid var(--border-color); align-items: center; gap: 8px; }
+            .logo { display: none; }
             .nav-btn { width: auto; padding: 8px 16px; margin-bottom: 0; font-size: 14px; }
             .nav-spacer { display: none; }
-
-            /* Шапка и контент */
             .main-wrapper { width: 100%; max-width: 100vw; overflow: visible; }
             .top-header { height: auto; padding: 16px; flex-direction: column; align-items: stretch; gap: 12px; }
             .search-box { width: 100%; max-width: none; }
             .view-controls { width: 100%; justify-content: center; }
-
             .main-content { padding: 16px; width: 100%; max-width: 100vw; overflow-x: hidden; }
             .page-header { flex-direction: column; align-items: flex-start; gap: 12px; }
             .header-actions { width: 100%; flex-wrap: wrap; gap: 8px; }
             .header-actions button { flex: 1; min-width: 120px; }
-
-            /* Карточки в один столбец */
             .dashboard-grid, .item-grid { grid-template-columns: 1fr; gap: 16px; }
-
-            /* Формы */
             .row { grid-template-columns: 1fr; gap: 0; }
             .form-group { margin-bottom: 16px; }
-            input, select, textarea { font-size: 16px; } /* 16px не дает iPhone зумить при нажатии */
-
-            /* Таблицы (скролл пальцем внутри рамки) */
-            .table-container { width: 100%; max-width: 100vw; overflow-x: auto; -webkit-overflow-scrolling: touch; }
-            .table-view { min-width: 600px; }
-            .table-view th, .table-view td { padding: 12px; font-size: 13px; }
-
-            /* Всплывающие окна */
+            input, select, textarea { font-size: 16px; }
             .drawer { max-width: 100%; }
             .modal-content { max-width: 95%; margin: 10px; }
             .item-card { padding: 16px; width: 100%; box-sizing: border-box; }
+            #order-date { max-width: 100% !important; }
         }
 
         #print-section { display: none; }
@@ -274,14 +191,12 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body>
-      <!-- ЭКРАН ВХОДА -->
+    <!-- ЭКРАН ВХОДА -->
     <div id="auth-screen" style="display: none; position: fixed; inset: 0; background: var(--bg-body); z-index: 9999; justify-content: center; align-items: center; padding: 20px;">
         <div class="item-card" style="width: 100%; max-width: 400px; padding: 32px; text-align: center;">
             <h2 style="font-size: 24px; font-weight: 800; margin-bottom: 8px;">🧁 Confectioner PRO</h2>
             <p style="color: var(--text-muted); font-size: 14px; margin-bottom: 24px;">Войдите, чтобы синхронизировать данные</p>
-            
             <div id="auth-error" style="color: var(--danger); font-size: 13px; margin-bottom: 16px; font-weight: 600; display: none;"></div>
-
             <div class="form-group" style="text-align: left;">
                 <label>Email</label>
                 <input type="email" id="auth-email" placeholder="ваша@почта.com">
@@ -290,7 +205,6 @@
                 <label>Пароль</label>
                 <input type="password" id="auth-password" placeholder="Минимум 6 символов">
             </div>
-            
             <button class="primary" id="btn-login" onclick="loginUser()" style="width: 100%; margin-bottom: 12px;">Войти</button>
             <button class="secondary" id="btn-register" onclick="registerUser()" style="width: 100%;">Зарегистрироваться</button>
         </div>
@@ -298,15 +212,13 @@
 
     <!-- БОКОВОЕ МЕНЮ -->
     <aside class="sidebar">
-                <div class="logo" style="font-family: 'Georgia', serif; font-style: italic; font-size: 26px;">Зарй<span style="font-size: 12px; font-style: normal; font-family: 'Inter', sans-serif; margin-left: 8px; letter-spacing: 1px; color: var(--text-muted);">ДЕСЕРТЫ</span></div>
+        <div class="logo" style="font-family: 'Georgia', serif; font-style: italic; font-size: 26px;">Зарй<span style="font-size: 12px; font-style: normal; font-family: 'Inter', sans-serif; margin-left: 8px; letter-spacing: 1px; color: var(--text-muted);">ДЕСЕРТЫ</span></div>
         <button class="nav-btn active" onclick="switchTab('dashboard', this)">Главная</button>
         <button class="nav-btn" onclick="switchTab('ingredients', this)">Ингредиенты</button>
         <button class="nav-btn" onclick="switchTab('components', this)">Компоненты</button>
         <button class="nav-btn" onclick="switchTab('products', this)">Изделия</button>
         <button class="nav-btn" onclick="switchTab('orders', this)">Заказы</button>
-        
         <div class="nav-spacer" style="flex: 1;"></div>
-        
         <div style="border-top: 1px solid var(--border-color); padding-top: 16px; margin-top: 16px;">
             <button class="nav-btn" onclick="switchTab('settings', this)">Настройки</button>
         </div>
@@ -389,7 +301,6 @@
             </section>
 
             <!-- ЗАКАЗЫ -->
-                        <!-- ЗАКАЗЫ -->
             <section id="screen-orders" class="tab-content">
                 <div class="page-header">
                     <h2>Заказы</h2>
@@ -398,13 +309,11 @@
                         <button class="primary" onclick="printSalesReport()">📄 Сформировать отчет</button>
                     </div>
                 </div>
-                
                 <div class="dash-card" style="margin-bottom: 24px; display: flex; gap: 40px; flex-wrap: wrap;">
                     <div><span style="font-size: 13px; color: var(--text-muted); font-weight: 600;">ВЫРУЧКА</span><br><span style="font-size: 28px; font-weight: 800; color: var(--success);" id="total-revenue">0.00 ₽</span></div>
                     <div><span style="font-size: 13px; color: var(--text-muted); font-weight: 600;">ЗАТРАТЫ</span><br><span style="font-size: 28px; font-weight: 800; color: var(--danger);" id="total-cost">0.00 ₽</span></div>
                     <div><span style="font-size: 13px; color: var(--text-muted); font-weight: 600;">ПРИБЫЛЬ</span><br><span style="font-size: 28px; font-weight: 800; color: var(--primary);" id="total-profit">0.00 ₽</span></div>
                 </div>
-
                 <div class="item-card" style="margin-bottom: 24px;">
                     <h3 style="margin-bottom: 20px; font-size: 18px;">Добавить заказ</h3>
                     <div class="row">
@@ -418,13 +327,11 @@
                     </div>
                     <button class="primary" onclick="addOrder()">Добавить заказ</button>
                 </div>
-
                 <div class="item-card" style="margin-top: 24px;">
                     <div onclick="toggleOrdersHistory()" style="display: flex; justify-content: space-between; align-items: center; cursor: pointer; user-select: none;">
                         <h3 style="margin: 0; font-size: 18px;">📋 История заказов (<span id="orders-count">0</span>)</h3>
                         <span id="orders-arrow" style="font-size: 20px; transition: 0.3s; display: inline-block;">▼</span>
                     </div>
-                    
                     <div id="orders-history-wrapper" style="display: none; margin-top: 20px;">
                         <div style="display: flex; justify-content: flex-end; margin-bottom: 12px;">
                             <button id="toggle-orders-btn" class="secondary small" style="display: none;" onclick="toggleAllOrders()">Показать все</button>
@@ -437,13 +344,11 @@
             <!-- НАСТРОЙКИ -->
             <section id="screen-settings" class="tab-content">
                 <div class="page-header"><h2>Настройки</h2></div>
-                
-                                <div class="item-card" style="margin-bottom: 24px;">
+                <div class="item-card" style="margin-bottom: 24px;">
                     <h3 style="margin-bottom: 20px; font-size: 18px;">Оформление</h3>
                     <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 16px;">Нажмите на кнопку, чтобы переключить тему по кругу: Светлая ➔ Тёмная ➔ Зарі (Крафт)</p>
                     <button class="primary" onclick="cycleTheme()" style="width: 100%;">🎨 Сменить тему</button>
                 </div>
-
                 <div class="item-card" style="margin-bottom: 24px;">
                     <h3 style="margin-bottom: 20px; font-size: 18px;">Резервная копия</h3>
                     <div style="display: flex; gap: 16px;">
@@ -473,10 +378,9 @@
             <button class="secondary" style="padding: 8px; border-radius: 50%;" onclick="closeDrawer()">✕</button>
         </div>
         <div class="drawer-body">
-            
             <!-- Форма Ингредиента -->
             <div id="drawer-ingredient-form" class="drawer-section">
-                                <div class="row">
+                <div class="row">
                     <div class="form-group"><label>Название *</label><input type="text" id="ing-name" placeholder="Например: Масло сливочное"></div>
                     <div class="form-group"><label>Бренд</label><input type="text" id="ing-brand" placeholder="Например: Простоквашино"></div>
                 </div>
@@ -525,17 +429,13 @@
                     <div class="form-group" style="flex: 1; margin-bottom: 0;"><label>Кол-во</label><input type="number" id="prod-ing-qty" placeholder="0"></div>
                     <button class="secondary" onclick="addToProductComposition()" style="height: 48px;">+</button>
                 </div>
-                
                 <hr style="border: none; border-top: 1px solid var(--border-color); margin: 24px 0;">
-                
                 <div class="row">
                     <div class="form-group"><label>Выход (шт) *</label><input type="number" id="prod-output" value="1"></div>
                     <div class="form-group"><label>Вес готового (г)</label><input type="number" id="prod-weight" placeholder="0"></div>
                     <div class="form-group"><label>Наценка (%) *</label><input type="number" id="prod-markup" value="150"></div>
                     <div class="form-group"><label>Цена вручную (₽)</label><input type="number" id="prod-manual-price" placeholder="Пусто = по наценке"></div>
                 </div>
-                
-                <!-- ПОЛЯ ДЛЯ ЭТИКЕТКИ -->
                 <div class="row">
                     <div class="form-group"><label>Срок годности</label><input type="number" id="prod-shelf-life" placeholder="24"></div>
                     <div class="form-group"><label>Ед. измерения</label><select id="prod-shelf-unit"><option value="часов">часов</option><option value="суток">суток</option><option value="месяцев">месяцев</option></select></div>
@@ -544,7 +444,6 @@
                     <div class="form-group"><label>Температура от (°C)</label><input type="number" id="prod-temp-min" placeholder="2"></div>
                     <div class="form-group"><label>Температура до (°C)</label><input type="number" id="prod-temp-max" placeholder="6"></div>
                 </div>
-
                 <div class="row">
                     <div class="form-group"><label>Время (часы)</label><input type="number" id="prod-labor-hours" placeholder="0"></div>
                     <div class="form-group"><label>Ставка (₽/час)</label><input type="number" id="prod-labor-rate" placeholder="600"></div>
@@ -553,10 +452,8 @@
                     <div class="form-group"><label>Электричество (₽)</label><input type="number" id="prod-electricity" placeholder="0"></div>
                     <div class="form-group"><label>Амортизация (₽)</label><input type="number" id="prod-amortization" placeholder="0"></div>
                 </div>
-                
                 <button class="primary" onclick="saveProduct()" style="width: 100%; margin-top: 16px;">Рассчитать и сохранить</button>
             </div>
-
         </div>
     </aside>
 
@@ -619,12 +516,13 @@
     <div id="print-section"></div>
     <div class="toast-container" id="toast-container"></div>
 
-       <!-- Подключение Firebase -->
+    <!-- Подключение Firebase -->
     <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore-compat.js"></script> 
+    
     <script>
-             // --- НАСТРОЙКА FIREBASE ---
+        // --- НАСТРОЙКА FIREBASE ---
         const firebaseConfig = {
             apiKey: "AIzaSyDWRETZafi4fjqRFPChhn83-5OQ9uYFfjw",
             authDomain: "confectioner-pro.firebaseapp.com",
@@ -634,43 +532,48 @@
             appId: "1:235702811572:web:2cbc5ddc5c6d83650bd0e1"
         };
         
-        // Включаем Firebase
         firebase.initializeApp(firebaseConfig);
         const auth = firebase.auth();
-        const db = firebase.firestore();   
+        const db = firebase.firestore();
+
         // --- ДАННЫЕ ---
-        let ingredients = JSON.parse(localStorage.getItem('cp_ingredients')) || [];
-        let components = JSON.parse(localStorage.getItem('cp_components')) || [];
-        let products = JSON.parse(localStorage.getItem('cp_products')) || [];
-        let orders = JSON.parse(localStorage.getItem('cp_orders')) || [];
+        let ingredients = [];
+        let components = [];
+        let products = [];
+        let orders = [];
         
         let currentView = { ingredients: 'grid', components: 'grid', products: 'grid', orders: 'table' };
         let searchQuery = '';
-        let tempComposition = []; let tempProdComposition = []; let currentShoppingCart = {};
-                let editItemId = null; 
+        let tempComposition = []; 
+        let tempProdComposition = []; 
+        let currentShoppingCart = {};
+        let editItemId = null; 
         let showAllOrders = false; 
         let unsubscribe = null;
+
         // --- СОХРАНЕНИЕ ---
-                function saveData() {
-            // Оставляем локальное сохранение на всякий случай
-            localStorage.setItem('cp_ingredients', JSON.stringify(ingredients));
-            localStorage.setItem('cp_components', JSON.stringify(components));
-            localStorage.setItem('cp_products', JSON.stringify(products));
-            localStorage.setItem('cp_orders', JSON.stringify(orders));
+        function saveData() {
+            const user = auth.currentUser;
+            if (!user) return;
+
+            // Привязываем локальное хранилище к UID пользователя
+            const uid = user.uid;
+            localStorage.setItem(`cp_${uid}_ingredients`, JSON.stringify(ingredients));
+            localStorage.setItem(`cp_${uid}_components`, JSON.stringify(components));
+            localStorage.setItem(`cp_${uid}_products`, JSON.stringify(products));
+            localStorage.setItem(`cp_${uid}_orders`, JSON.stringify(orders));
             
             // Отправляем в Firebase
-            const user = auth.currentUser;
-            if (user) {
-                db.collection('users').doc(user.uid).set({
-                    ingredients: ingredients,
-                    components: components,
-                    products: products,
-                    orders: orders
-                }).catch((error) => {
-                    console.error("Ошибка сохранения: ", error);
-                    showToast('Ошибка сохранения в облако', 'error');
-                });
-            }
+            db.collection('users').doc(uid).set({
+                ingredients: ingredients,
+                components: components,
+                products: products,
+                orders: orders
+            }).catch((error) => {
+                console.error("Ошибка сохранения: ", error);
+                showToast('Ошибка сохранения в облако', 'error');
+            });
+            
             renderAll();
         }
 
@@ -718,7 +621,7 @@
                 document.getElementById('btn-table').classList.toggle('active', view === 'table');
             }
             document.getElementById('global-search').value = '';
-            searchQuery = '';
+            handleSearch('');
         }
 
         // --- ВИД ---
@@ -732,7 +635,7 @@
             handleSearch(searchQuery);
         }
 
-                function handleSearch(val) {
+        function handleSearch(val) {
             searchQuery = val.toLowerCase();
             if (document.getElementById('screen-ingredients').classList.contains('active')) renderIngredients();
             if (document.getElementById('screen-components').classList.contains('active')) renderComponents();
@@ -752,6 +655,8 @@
             document.getElementById('drawer-title').innerText = id ? `Редактировать ${title.toLowerCase()}` : `Новый ${title.toLowerCase()}`;
             
             if (type === 'ingredient') {
+                document.getElementById('ing-category').value = 'мука';
+                document.getElementById('ing-unit').value = 'г';
                 if(id) {
                     const item = ingredients.find(i => i.id === id);
                     document.getElementById('ing-name').value = item.name;
@@ -838,9 +743,9 @@
             const unit = document.getElementById('ing-unit').value;
             const stock = parseFloat(document.getElementById('ing-stock').value) || 0;
             
-            if (!name || !price || !weight) return showToast('Заполните обязательные поля', 'error');
+            if (!name || !price || !weight || price <= 0 || weight <= 0) return showToast('Заполните поля (Цена и Вес должны быть > 0)', 'error');
             
-                        if (editItemId) {
+            if (editItemId) {
                 const item = ingredients.find(i => i.id === editItemId);
                 Object.assign(item, { name, brand, category, price, weight, unit, stock, pricePerUnit: price / weight });
             } else {
@@ -868,13 +773,15 @@
             const addQty = parseFloat(document.getElementById('purchase-qty').value);
             const addTotalPrice = parseFloat(document.getElementById('purchase-total-price').value);
 
-            if (!addQty || !addTotalPrice) return showToast('Заполните оба поля', 'error');
+            if (!addQty || !addTotalPrice || addQty <= 0 || addTotalPrice <= 0) return showToast('Заполните оба поля корректно', 'error');
 
-            const oldTotalValue = item.stock * item.pricePerUnit;
+            let oldTotalValue = item.stock * item.pricePerUnit;
+            if(item.stock < 0) oldTotalValue = 0; // Защита от отрицательного остатка
+
             const newTotalValue = oldTotalValue + addTotalPrice;
             const newStock = item.stock + addQty;
             
-            item.pricePerUnit = newTotalValue / newStock;
+            item.pricePerUnit = newStock > 0 ? (newTotalValue / newStock) : (addTotalPrice / addQty);
             item.stock = newStock;
             item.price = item.pricePerUnit * item.weight;
 
@@ -889,7 +796,7 @@
 
         function renderIngredients() {
             const c = document.getElementById('ingredients-container');
-            let f = ingredients.filter(i => i.name.toLowerCase().includes(searchQuery));
+            let f = ingredients.filter(i => i.name.toLowerCase().includes(searchQuery) || (i.brand && i.brand.toLowerCase().includes(searchQuery)));
 
             if (currentView.ingredients === 'grid') {
                 c.className = 'item-grid';
@@ -902,9 +809,13 @@
                             </div>
                             <div class="item-price">${i.pricePerUnit.toFixed(3)} ₽</div>
                         </div>
-                        <div class="stock-badge" style="color: ${i.stock > 0 ? 'var(--success)' : 'var(--danger)'}; display: flex; justify-content: space-between; align-items: center;">
+                        <div class="stock-badge" style="color: ${i.stock > 0 ? 'var(--success)' : 'var(--danger)'};">
                             <span>${i.stock > 0 ? '🟢' : '🔴'} Остаток: ${i.stock.toFixed(1)} ${i.unit}</span>
-                            <button class="secondary small" onclick="openPurchaseModal('${i.id}')" title="Добавить закупку">📦</button>
+                            <div style="display: flex; gap: 8px;">
+                                <button class="secondary small" onclick="openPurchaseModal('${i.id}')" title="Добавить закупку">📦</button>
+                                <button class="secondary small" onclick="openDrawer('ingredient', '${i.id}')" title="Редактировать">✏️</button>
+                                <button class="danger small" onclick="deleteIngredient('${i.id}')" title="Удалить">✕</button>
+                            </div>
                         </div>
                     </div>`).join('');
             } else {
@@ -916,22 +827,27 @@
 
         // --- КОМПОНЕНТЫ ---
         function updateDropdowns() {
-            const s1 = document.getElementById('comp-ing-select'); if(s1) s1.innerHTML = '<option value="">-- Выберите --</option>' + ingredients.map(i => `<option value="${i.id}">${i.name}</option>`).join('');
-            const s2 = document.getElementById('prod-ing-select'); if(s2) s2.innerHTML = '<option value="">-- Выберите --</option>' + components.map(c => `<option value="comp_${c.id}">${c.name}</option>`).join('') + ingredients.map(i => `<option value="ing_${i.id}">${i.name}</option>`).join('');
+            const s1 = document.getElementById('comp-ing-select'); if(s1) s1.innerHTML = '<option value="">-- Выберите --</option>' + ingredients.map(i => `<option value="${i.id}">${i.name} ${i.brand ? '('+i.brand+')' : ''}</option>`).join('');
+            const s2 = document.getElementById('prod-ing-select'); if(s2) s2.innerHTML = '<option value="">-- Выберите --</option>' + components.map(c => `<option value="comp_${c.id}">${c.name}</option>`).join('') + ingredients.map(i => `<option value="ing_${i.id}">${i.name} ${i.brand ? '('+i.brand+')' : ''}</option>`).join('');
         }
 
         function addToComposition() {
             const id = document.getElementById('comp-ing-select').value;
             const qty = parseFloat(document.getElementById('comp-ing-qty').value);
-            if (!id || !qty) return;
+            if (!id || !qty || qty <= 0) return;
             const ing = ingredients.find(i => i.id === id);
-            tempComposition.push({ id: Date.now().toString(), name: ing.name, qty, unit: ing.unit, cost: ing.pricePerUnit * qty });
+            tempComposition.push({ id: Date.now().toString(), ingredientId: ing.id, name: ing.name, qty, unit: ing.unit, cost: ing.pricePerUnit * qty });
             renderTempComp(); document.getElementById('comp-ing-qty').value = '';
         }
 
         function renderTempComp() {
             const list = document.getElementById('comp-current-list'); let total = 0;
-            list.innerHTML = tempComposition.map((c, i) => { total += c.qty; return `<li class="comp-item"><span>${c.name} <span style="color:var(--text-muted);">(${c.qty} ${c.unit})</span></span><div><span style="font-weight:700; margin-right:12px;">${c.cost.toFixed(2)} ₽</span><button class="danger small" onclick="tempComposition.splice(${i},1); renderTempComp();">✕</button></div></li>`; }).join('');
+            list.innerHTML = tempComposition.map((c, i) => { 
+                let addWeight = c.qty;
+                if(c.unit === 'кг' || c.unit === 'л') addWeight = c.qty * 1000;
+                if(c.unit !== 'шт' && c.unit !== 'мл') total += addWeight; 
+                return `<li class="comp-item"><span>${c.name} <span style="color:var(--text-muted);">(${c.qty} ${c.unit})</span></span><div><span style="font-weight:700; margin-right:12px;">${c.cost.toFixed(2)} ₽</span><button class="danger small" onclick="tempComposition.splice(${i},1); renderTempComp();">✕</button></div></li>`; 
+            }).join('');
             document.getElementById('comp-total-weight').innerText = total.toFixed(1);
         }
 
@@ -939,7 +855,7 @@
             const name = document.getElementById('comp-name').value.trim();
             const output = parseFloat(document.getElementById('comp-output').value);
             const loss = parseFloat(document.getElementById('comp-loss').value) || 0;
-            if (!name || !output || tempComposition.length === 0) return showToast('Заполните поля', 'error');
+            if (!name || !output || output <= 0 || tempComposition.length === 0) return showToast('Заполните поля корректно (Выход > 0)', 'error');
             
             const totalCost = tempComposition.reduce((s, c) => s + c.cost, 0);
             const costWithLoss = totalCost * (1 + (loss / 100));
@@ -967,6 +883,12 @@
                             <div><div class="item-title">${i.name}</div><div class="item-subtitle">Выход: ${i.output} г | Потери: ${i.loss}%</div></div>
                             <div class="item-price">${i.pricePerUnit.toFixed(3)} ₽ / г</div>
                         </div>
+                        <div class="stock-badge" style="justify-content: flex-end; border-top: none;">
+                            <div style="display: flex; gap: 8px;">
+                                <button class="secondary small" onclick="openDrawer('component', '${i.id}')">✏️</button>
+                                <button class="danger small" onclick="deleteComponent('${i.id}')">✕</button>
+                            </div>
+                        </div>
                     </div>`).join('');
             } else {
                 c.className = 'table-container';
@@ -979,7 +901,7 @@
         function addToProductComposition() {
             const val = document.getElementById('prod-ing-select').value;
             const qty = parseFloat(document.getElementById('prod-ing-qty').value);
-            if (!val || !qty) return;
+            if (!val || !qty || qty <= 0) return;
             
             const [type, id] = val.split('_');
             let item;
@@ -987,7 +909,7 @@
             else item = ingredients.find(i => i.id === id);
             
             const cost = item.pricePerUnit * qty;
-            tempProdComposition.push({ id: Date.now().toString(), name: item.name, qty, unit: type === 'comp' ? 'г' : item.unit, cost: cost, type: type, sourceOutput: type === 'comp' ? item.output : 0, sourceComp: type === 'comp' ? [...item.composition] : null });
+            tempProdComposition.push({ id: Date.now().toString(), sourceId: id, name: item.name, qty, unit: type === 'comp' ? 'г' : item.unit, cost: cost, type: type, sourceOutput: type === 'comp' ? item.output : 0, sourceComp: type === 'comp' ? [...item.composition] : null });
             renderTempProd(); document.getElementById('prod-ing-qty').value = '';
         }
 
@@ -1013,7 +935,7 @@
             const elec = parseFloat(document.getElementById('prod-electricity').value) || 0;
             const amort = parseFloat(document.getElementById('prod-amortization').value) || 0;
             
-            if (!name || tempProdComposition.length === 0) return showToast('Заполните данные', 'error');
+            if (!name || tempProdComposition.length === 0 || output <= 0) return showToast('Заполните данные корректно', 'error');
             
             const matCost = tempProdComposition.reduce((s, c) => s + c.cost, 0);
             const totalBatchCost = matCost + (hours * rate) + elec + amort;
@@ -1098,8 +1020,24 @@
                     item.sourceComp.forEach(sub => uniqueIngs.set(sub.name, (uniqueIngs.get(sub.name)||0) + sub.qty * ratio));
                 }
             });
-            const ingString = Array.from(uniqueIngs.keys()).sort().join(', ');
-            const tempStr = (p.tempMin && p.tempMax) ? `при t +${p.tempMin}...+${p.tempMax} °C` : '';
+            
+            // Сортируем ингредиенты по убыванию веса, исключаем упаковку
+            const sortedIngs = Array.from(uniqueIngs.entries())
+                .filter(([name]) => {
+                    const ing = ingredients.find(i => i.name === name);
+                    return !ing || ing.category !== 'упаковка';
+                })
+                .sort((a, b) => b[1] - a[1])
+                .map(entry => entry[0]);
+
+            const ingString = sortedIngs.join(', ');
+            
+            const formatTemp = (val) => {
+                if(!val) return '';
+                const n = Number(val);
+                return n > 0 ? `+${n}` : `${n}`;
+            };
+            const tempStr = (p.tempMin && p.tempMax) ? `при t ${formatTemp(p.tempMin)}...${formatTemp(p.tempMax)} °C` : '';
 
             document.getElementById('label-content').innerHTML = `
                 <div class="label-title">${p.name}</div>
@@ -1127,7 +1065,9 @@
         // --- ЗАКАЗЫ ---
         function updateOrderProductSelect() {
             const s = document.getElementById('order-product-select');
+            const prev = s.value;
             s.innerHTML = '<option value="">-- Выберите --</option>' + products.map(p => `<option value="${p.id}">${p.name}</option>`).join('');
+            if(prev && products.some(p => p.id === prev)) s.value = prev;
         }
 
         function updateOrderTotal() {
@@ -1148,18 +1088,20 @@
             const qty = parseInt(document.getElementById('order-qty').value) || 1;
             const revenue = parseFloat(document.getElementById('order-revenue').value);
             
-            if (!date || !prodId || !revenue) return showToast('Заполните заказ', 'error');
+            if (!date || !prodId || !revenue || qty <= 0) return showToast('Заполните заказ', 'error');
             
             const prod = products.find(p => p.id === prodId);
             const totalCost = prod.costPerUnit * qty;
             const profit = revenue - totalCost;
+            const outputRatio = qty / (prod.output || 1); // КОЭФФИЦИЕНТ ВЫХОДА
 
+            // Списание со склада
             prod.composition.forEach(item => {
                 if (item.type === 'ing') {
                     const ing = ingredients.find(i => i.name === item.name);
-                    if (ing) ing.stock -= (item.qty * qty);
+                    if (ing) ing.stock -= (item.qty * outputRatio);
                 } else if (item.type === 'comp' && item.sourceComp) {
-                    const ratio = (item.qty * qty) / (item.sourceOutput || 1);
+                    const ratio = (item.qty * outputRatio) / (item.sourceOutput || 1);
                     item.sourceComp.forEach(sub => {
                         const subIng = ingredients.find(i => i.name === sub.name);
                         if (subIng) subIng.stock -= (sub.qty * ratio);
@@ -1167,13 +1109,13 @@
                 }
             });
 
-            orders.push({ id: Date.now().toString(), date, client, prodName: prod.name, qty, revenue, totalCost, profit });
+            orders.push({ id: Date.now().toString(), productId: prod.id, date, client, prodName: prod.name, qty, revenue, totalCost, profit });
             saveData(); renderDashboard(); showToast('Заказ добавлен');
             document.getElementById('order-client').value = ''; document.getElementById('order-revenue').value = '';
         }
 
-                        function renderOrders() {
-                        const c = document.getElementById('orders-container');
+        function renderOrders() {
+            const c = document.getElementById('orders-container');
             const btn = document.getElementById('toggle-orders-btn');
             const counter = document.getElementById('orders-count');
             if (counter) counter.innerText = orders.length;
@@ -1186,23 +1128,29 @@
                 return;
             }
 
+            let sortedOrders = orders.filter(o => {
+                const txt = [o.prodName, o.client, o.date].join(' ').toLowerCase();
+                return txt.includes(searchQuery);
+            }).reverse();
+
             if (btn) {
-                if (orders.length > 20) {
+                if (sortedOrders.length > 20) {
                     btn.style.display = 'inline-block';
-                    btn.innerText = showAllOrders ? 'Скрыть лишние' : `Показать все (${orders.length})`;
+                    btn.innerText = showAllOrders ? 'Скрыть лишние' : `Показать все (${sortedOrders.length})`;
                 } else {
                     btn.style.display = 'none';
                 }
             }
 
-            let sortedOrders = orders.slice().reverse();
             if (!showAllOrders && sortedOrders.length > 20) {
                 sortedOrders = sortedOrders.slice(0, 20);
             }
 
             if (currentView.orders === 'grid') {
                 c.className = 'item-grid';
-                c.innerHTML = sortedOrders.map(o => `
+                c.innerHTML = sortedOrders.map(o => {
+                    const profitColor = o.profit >= 0 ? 'var(--success)' : 'var(--danger)';
+                    return `
                     <div class="item-card">
                         <div class="item-header">
                             <div>
@@ -1211,23 +1159,36 @@
                             </div>
                             <div class="item-price">${o.revenue.toFixed(2)} ₽</div>
                         </div>
-                        <div class="stock-badge" style="color:var(--success);">💰 Прибыль: ${o.profit.toFixed(2)} ₽</div>
-                    </div>`).join('');
+                        <div class="stock-badge" style="color:${profitColor}; justify-content: space-between;">
+                            <span>💰 Прибыль: ${o.profit.toFixed(2)} ₽</span>
+                            <button class="danger small" onclick="deleteOrder('${o.id}')">✕</button>
+                        </div>
+                    </div>`;
+                }).join('');
             } else {
                 c.className = 'table-container';
                 c.innerHTML = `<table class="table-view"><tr><th>Дата</th><th>Клиент</th><th>Изделие</th><th>Кол-во</th><th>Сумма</th><th>Прибыль</th><th></th></tr>` + 
-                sortedOrders.map(o => `
+                sortedOrders.map(o => {
+                    const profitColor = o.profit >= 0 ? 'var(--success)' : 'var(--danger)';
+                    return `
                     <tr>
                         <td>${o.date}</td>
                         <td>${o.client || '—'}</td>
                         <td><b>${o.prodName}</b></td>
                         <td>${o.qty} шт</td>
                         <td style="color:var(--primary); font-weight:700;">${o.revenue.toFixed(2)} ₽</td>
-                        <td style="color:var(--success); font-weight:700;">${o.profit.toFixed(2)} ₽</td>
+                        <td style="color:${profitColor}; font-weight:700;">${o.profit.toFixed(2)} ₽</td>
                         <td><button class="danger small" onclick="deleteOrder('${o.id}')">✕</button></td>
-                    </tr>`).join('') + `</table>`;
+                    </tr>`;
+                }).join('') + `</table>`;
             }
         }
+        
+        function toggleAllOrders() {
+            showAllOrders = !showAllOrders;
+            renderOrders();
+        }
+
         function toggleOrdersHistory() {
             const wrapper = document.getElementById('orders-history-wrapper');
             const arrow = document.getElementById('orders-arrow');
@@ -1239,6 +1200,7 @@
                 arrow.style.transform = 'rotate(0deg)';
             }
         }
+
         function printSalesReport() {
             if (!orders || orders.length === 0) return showToast('Нет заказов для отчета', 'error');
 
@@ -1246,7 +1208,6 @@
             const totalCost = orders.reduce((s, o) => s + o.totalCost, 0);
             const totalProfit = orders.reduce((s, o) => s + o.profit, 0);
 
-            // Группируем по названию изделия
             const productStats = {};
             orders.forEach(o => {
                 if (!productStats[o.prodName]) productStats[o.prodName] = { qty: 0, revenue: 0 };
@@ -1259,7 +1220,6 @@
                     <h1 style="margin-bottom: 5px;">Отчет о продажах</h1>
                     <p style="color: #555; font-size: 14px;">Дата формирования: ${new Date().toLocaleDateString('ru-RU')}</p>
                 </div>
-                
                 <h3 style="margin-top: 20px;">📊 Общие показатели:</h3>
                 <table class="print-table">
                     <tr><td><b>Всего заказов:</b></td><td>${orders.length} шт</td></tr>
@@ -1267,22 +1227,14 @@
                     <tr><td><b>Общие затраты:</b></td><td>${totalCost.toFixed(2)} ₽</td></tr>
                     <tr><td style="color: green;"><b>Чистая прибыль:</b></td><td style="color: green;"><b>${totalProfit.toFixed(2)} ₽</b></td></tr>
                 </table>
-
                 <h3 style="margin-top: 30px;">🎂 Продажи по изделиям:</h3>
                 <table class="print-table">
                     <tr><th>Изделие</th><th>Кол-во (шт)</th><th>Выручка (₽)</th></tr>
                     ${Object.entries(productStats).sort((a,b) => b[1].qty - a[1].qty).map(([name, stats]) => `
-                        <tr>
-                            <td>${name}</td>
-                            <td>${stats.qty}</td>
-                            <td>${stats.revenue.toFixed(2)}</td>
-                        </tr>
+                        <tr><td>${name}</td><td>${stats.qty}</td><td>${stats.revenue.toFixed(2)}</td></tr>
                     `).join('')}
                 </table>
-                
-                <div style="margin-top: 40px; text-align: right; font-size: 12px; color: #555;">
-                    Подпись: _________________
-                </div>
+                <div style="margin-top: 40px; text-align: right; font-size: 12px; color: #555;">Подпись: _________________</div>
             `;
 
             document.getElementById('print-section').innerHTML = html;
@@ -1297,12 +1249,13 @@
 
             const prod = products.find(p => p.name === order.prodName);
             if (prod) {
+                const outputRatio = order.qty / (prod.output || 1); // КОЭФФИЦИЕНТ ВЫХОДА
                 prod.composition.forEach(item => {
                     if (item.type === 'ing') {
                         const ing = ingredients.find(i => i.name === item.name);
-                        if (ing) ing.stock += (item.qty * order.qty);
+                        if (ing) ing.stock += (item.qty * outputRatio);
                     } else if (item.type === 'comp' && item.sourceComp) {
-                        const ratio = (item.qty * order.qty) / (item.sourceOutput || 1);
+                        const ratio = (item.qty * outputRatio) / (item.sourceOutput || 1);
                         item.sourceComp.forEach(sub => {
                             const subIng = ingredients.find(i => i.name === sub.name);
                             if (subIng) subIng.stock += (sub.qty * ratio);
@@ -1315,6 +1268,7 @@
             saveData();
             showToast('Заказ удален. Склад восстановлен!');
         }
+
         // --- ДАШБОРД ---
         function renderDashboard() {
             const totalProfit = orders.reduce((s, o) => s + o.profit, 0);
@@ -1334,7 +1288,7 @@
             document.getElementById('dash-low-margin').innerHTML = lowMargin.length ? lowMargin.map(p => `<li class="alert-item alert-danger"><span>${p.name}</span> <b>${p.marginPercent.toFixed(1)}%</b></li>`).join('') : '<li style="color:var(--text-muted);">Все отлично</li>';
             
             const lowStock = ingredients.filter(i => i.stock <= 0);
-            document.getElementById('dash-low-stock').innerHTML = lowStock.length ? lowStock.map(i => `<li class="alert-item alert-warning"><span>${i.name}</span> <b>0 ${i.unit}</b></li>`).join('') : '<li style="color:var(--text-muted);">Склад полон</li>';
+            document.getElementById('dash-low-stock').innerHTML = lowStock.length ? lowStock.map(i => `<li class="alert-item alert-warning"><span>${i.name}</span> <b>${i.stock.toFixed(1)} ${i.unit}</b></li>`).join('') : '<li style="color:var(--text-muted);">Склад полон</li>';
         }
 
         // --- СПИСОК ПОКУПОК ---
@@ -1391,11 +1345,11 @@
         }
 
         // --- НАСТРОЙКИ И ЭКСПОРТ ---
-                function changeTheme(t) { 
+        function changeTheme(t) { 
             document.documentElement.setAttribute('data-theme', t); 
             localStorage.setItem('cp_theme', t); 
         }
-               function cycleTheme() {
+        function cycleTheme() {
             const themes = ['light', 'dark', 'kraft'];
             let current = localStorage.getItem('cp_theme') || 'light';
             let nextIndex = (themes.indexOf(current) + 1) % themes.length;
@@ -1413,24 +1367,48 @@
             r.onload = (ev) => {
                 try {
                     const data = JSON.parse(ev.target.result);
-                    ingredients = data.ingredients || []; components = data.components || []; products = data.products || []; orders = data.orders || [];
+                    if(!data.ingredients && !data.products) return showToast('Неверный формат файла!', 'error');
+                    
+                    ingredients = data.ingredients || []; 
+                    components = data.components || []; 
+                    products = data.products || []; 
+                    orders = data.orders || [];
+                    
                     saveData(); showToast('Данные загружены!');
                 } catch(err) { showToast('Ошибка файла', 'error'); }
             };
             r.readAsText(f);
         }
 
-        function resetData() { if(confirm('Вы уверены? Все данные будут удалены.')) { localStorage.clear(); location.reload(); } }
+        function resetData() { 
+            if(confirm('Вы уверены? Все данные будут удалены из облака.')) { 
+                const user = auth.currentUser;
+                if(user) {
+                    db.collection('users').doc(user.uid).set({
+                        ingredients: [], components: [], products: [], orders: []
+                    }).then(() => {
+                        ingredients = []; components = []; products = []; orders = [];
+                        saveData();
+                        showToast('Данные удалены');
+                    });
+                }
+            } 
+        }
 
         // --- ИНИЦИАЛИЗАЦИЯ ---
         function renderAll() {
             renderIngredients(); renderComponents(); renderProducts(); renderDashboard(); renderOrders(); updateDropdowns(); updateOrderProductSelect();
         }
-                // Загрузка сохраненной темы
+        
+        // Загрузка сохраненной темы
         const savedTheme = localStorage.getItem('cp_theme') || 'light';
         document.documentElement.setAttribute('data-theme', savedTheme);
-        const themeSelect = document.getElementById('theme-select');
-        if (themeSelect) themeSelect.value = savedTheme;
+        
+        // Фикс даты для правильного часового пояса
+        const now = new Date();
+        const localDate = [now.getFullYear(), String(now.getMonth() + 1).padStart(2, '0'), String(now.getDate()).padStart(2, '0')].join('-');
+        document.getElementById('order-date').value = localDate;
+
         // --- ЛОГИКА АВТОРИЗАЦИИ ---
         function showError(msg) {
             const el = document.getElementById('auth-error');
@@ -1444,10 +1422,15 @@
             if(!email || !password) return showError('Введите email и пароль');
             
             document.getElementById('btn-login').innerText = 'Загрузка...';
+            document.getElementById('btn-login').disabled = true;
+            
             auth.signInWithEmailAndPassword(email, password)
                 .catch(err => {
                     showError('Ошибка входа: неверный email или пароль');
+                })
+                .finally(() => {
                     document.getElementById('btn-login').innerText = 'Войти';
+                    document.getElementById('btn-login').disabled = false;
                 });
         }
 
@@ -1458,10 +1441,15 @@
             if(password.length < 6) return showError('Пароль должен быть не менее 6 символов');
             
             document.getElementById('btn-register').innerText = 'Создание...';
+            document.getElementById('btn-register').disabled = true;
+            
             auth.createUserWithEmailAndPassword(email, password)
                 .catch(err => {
                     showError('Ошибка: ' + err.message);
+                })
+                .finally(() => {
                     document.getElementById('btn-register').innerText = 'Зарегистрироваться';
+                    document.getElementById('btn-register').disabled = false;
                 });
         }
 
@@ -1472,19 +1460,17 @@
         }
 
         // Проверка статуса входа при загрузке
-                auth.onAuthStateChanged(user => {
+        auth.onAuthStateChanged(user => {
             const authScreen = document.getElementById('auth-screen');
             const mainWrapper = document.querySelector('.main-wrapper');
             const sidebar = document.querySelector('.sidebar');
             
             if (user) {
-                // Пользователь вошел
                 authScreen.style.display = 'none';
                 mainWrapper.style.display = 'flex';
                 if(sidebar) sidebar.style.display = 'flex';
                 document.getElementById('auth-error').style.display = 'none';
                 
-                // Отписываемся от старых слушателей, если они были
                 if (unsubscribe) unsubscribe();
 
                 // Подключаемся к базе данных пользователя в реальном времени
@@ -1496,30 +1482,42 @@
                         products = data.products || [];
                         orders = data.orders || [];
                     } else {
-                        // Если в облаке пусто, проверяем локальную память (первый вход)
-                        const localIng = JSON.parse(localStorage.getItem('cp_ingredients')) || [];
+                        // Первый вход: ищем в локальном хранилище именно для этого UID
+                        const localIng = JSON.parse(localStorage.getItem(`cp_${user.uid}_ingredients`)) || [];
                         if (localIng.length > 0) {
                             ingredients = localIng;
-                            components = JSON.parse(localStorage.getItem('cp_components')) || [];
-                            products = JSON.parse(localStorage.getItem('cp_products')) || [];
-                            orders = JSON.parse(localStorage.getItem('cp_orders')) || [];
-                            
-                            // Переносим старые данные в облако
+                            components = JSON.parse(localStorage.getItem(`cp_${user.uid}_components`)) || [];
+                            products = JSON.parse(localStorage.getItem(`cp_${user.uid}_products`)) || [];
+                            orders = JSON.parse(localStorage.getItem(`cp_${user.uid}_orders`)) || [];
                             saveData();
-                            showToast('Данные успешно перенесены в облако!');
+                            showToast('Локальные данные перенесены в облако!');
+                        } else {
+                            // Проверка на старый формат (до обновления) - если есть, переносим и удаляем
+                            const legacyIng = JSON.parse(localStorage.getItem('cp_ingredients')) || [];
+                            if(legacyIng.length > 0) {
+                                ingredients = legacyIng;
+                                components = JSON.parse(localStorage.getItem('cp_components')) || [];
+                                products = JSON.parse(localStorage.getItem('cp_products')) || [];
+                                orders = JSON.parse(localStorage.getItem('cp_orders')) || [];
+                                saveData();
+                                showToast('Старые данные перенесены в ваш аккаунт!');
+                                localStorage.removeItem('cp_ingredients'); // Очистка старого
+                            }
                         }
                     }
-                    renderAll(); // Обновляем интерфейс
+                    renderAll();
                 }, error => {
                     console.error("Ошибка синхронизации: ", error);
                     showToast('Ошибка синхронизации с облаком', 'error');
                 });
 
             } else {
-                // Пользователь вышел
                 authScreen.style.display = 'flex';
                 mainWrapper.style.display = 'none';
                 if(sidebar) sidebar.style.display = 'none';
+                
+                // Очищаем данные из памяти при выходе, чтобы не было утечки
+                ingredients = []; components = []; products = []; orders = [];
                 
                 if (unsubscribe) {
                     unsubscribe();
@@ -1527,7 +1525,7 @@
                 }
             }
         });
-        document.getElementById('order-date').valueAsDate = new Date();
+
         renderAll();
     </script>
 </body>
