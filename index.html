@@ -176,7 +176,8 @@
         input, select, textarea { width: 100%; padding: 14px 16px; border: 1px solid var(--border-color); border-radius: var(--radius-md); font-size: 15px; outline: none; background: var(--bg-input); color: var(--text-main); transition: 0.2s; font-family: inherit; }
         input:focus, select:focus { border-color: var(--primary); background: var(--bg-card); box-shadow: var(--shadow-glow); }
                  /* Используем Grid для идеального деления 50/50 */
-        .row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; } 
+        .row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+         #order-date { max-width: 170px; } /* Уменьшаем длину календаря */
         .row > div { min-width: 0; }
         .row input, .row select { width: 100%; box-sizing: border-box; }
 
