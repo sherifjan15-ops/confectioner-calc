@@ -556,14 +556,12 @@
             const user = auth.currentUser;
             if (!user) return;
 
-            // Привязываем локальное хранилище к UID пользователя
             const uid = user.uid;
             localStorage.setItem(`cp_${uid}_ingredients`, JSON.stringify(ingredients));
             localStorage.setItem(`cp_${uid}_components`, JSON.stringify(components));
             localStorage.setItem(`cp_${uid}_products`, JSON.stringify(products));
             localStorage.setItem(`cp_${uid}_orders`, JSON.stringify(orders));
             
-            // Отправляем в Firebase
             db.collection('users').doc(uid).set({
                 ingredients: ingredients,
                 components: components,
@@ -738,13 +736,17 @@
             const name = document.getElementById('ing-name').value.trim();
             const brand = document.getElementById('ing-brand').value.trim();
             const category = document.getElementById('ing-category').value;
-            const price = parseFloat(document.getElementById('ing-price').value);
-            const weight = parseFloat(document.getElementById('ing-weight').value);
+            let price = parseFloat(document.getElementById('ing-price').value);
+            let weight = parseFloat(document.getElementById('ing-weight').value);
             const unit = document.getElementById('ing-unit').value;
-            const stock = parseFloat(document.getElementById('ing-stock').value) || 0;
+            let stock = parseFloat(document.getElementById('ing-stock').value) || 0;
             
             if (!name || !price || !weight || price <= 0 || weight <= 0) return showToast('Заполните поля (Цена и Вес должны быть > 0)', 'error');
             
+            price = Math.round(price * 100) / 100;
+            weight = Math.round(weight * 1000) / 1000;
+            stock = Math.round(stock * 1000) / 1000;
+
             if (editItemId) {
                 const item = ingredients.find(i => i.id === editItemId);
                 Object.assign(item, { name, brand, category, price, weight, unit, stock, pricePerUnit: price / weight });
@@ -770,20 +772,23 @@
 
         function savePurchase() {
             const item = ingredients.find(i => i.id === editItemId);
-            const addQty = parseFloat(document.getElementById('purchase-qty').value);
-            const addTotalPrice = parseFloat(document.getElementById('purchase-total-price').value);
+            let addQty = parseFloat(document.getElementById('purchase-qty').value);
+            let addTotalPrice = parseFloat(document.getElementById('purchase-total-price').value);
 
             if (!addQty || !addTotalPrice || addQty <= 0 || addTotalPrice <= 0) return showToast('Заполните оба поля корректно', 'error');
 
+            addQty = Math.round(addQty * 1000) / 1000;
+            addTotalPrice = Math.round(addTotalPrice * 100) / 100;
+
             let oldTotalValue = item.stock * item.pricePerUnit;
-            if(item.stock < 0) oldTotalValue = 0; // Защита от отрицательного остатка
+            if(item.stock < 0) oldTotalValue = 0;
 
             const newTotalValue = oldTotalValue + addTotalPrice;
             const newStock = item.stock + addQty;
             
             item.pricePerUnit = newStock > 0 ? (newTotalValue / newStock) : (addTotalPrice / addQty);
             item.stock = newStock;
-            item.price = item.pricePerUnit * item.weight;
+            item.price = Math.round(item.pricePerUnit * item.weight * 100) / 100;
 
             saveData();
             closePurchaseModal();
@@ -805,9 +810,9 @@
                         <div class="item-header">
                             <div>
                                 <div class="item-title">${i.name}</div>
-                                <div class="item-subtitle">${i.brand ? '<b>' + i.brand + '</b> | ' : ''}${i.category} | Упаковка: ${i.price} ₽ / ${i.weight} ${i.unit}</div>
+                                <div class="item-subtitle">${i.brand ? '<b>' + i.brand + '</b> | ' : ''}${i.category} | Упаковка: ${parseFloat(i.price.toFixed(2))} ₽ / ${parseFloat(i.weight.toFixed(2))} ${i.unit}</div>
                             </div>
-                            <div class="item-price">${i.pricePerUnit.toFixed(3)} ₽</div>
+                            <div class="item-price">${parseFloat(i.pricePerUnit.toFixed(3))} ₽</div>
                         </div>
                         <div class="stock-badge" style="color: ${i.stock > 0 ? 'var(--success)' : 'var(--danger)'};">
                             <span>${i.stock > 0 ? '🟢' : '🔴'} Остаток: ${i.stock.toFixed(1)} ${i.unit}</span>
@@ -821,7 +826,7 @@
             } else {
                 c.className = 'table-container';
                 c.innerHTML = `<table class="table-view"><tr><th>Название</th><th>Бренд</th><th>Категория</th><th>Упаковка</th><th>Цена за ед.</th><th>Остаток</th><th></th></tr>` + 
-                f.map(i => `<tr><td><b>${i.name}</b></td><td>${i.brand || '—'}</td><td>${i.category}</td><td>${i.price} ₽ / ${i.weight} ${i.unit}</td><td style="color:var(--primary); font-weight:700;">${i.pricePerUnit.toFixed(3)} ₽</td><td style="color:${i.stock > 0 ? 'var(--success)' : 'var(--danger)'}; font-weight:700;">${i.stock.toFixed(1)} ${i.unit}</td><td><button class="secondary small" onclick="openPurchaseModal('${i.id}')">📦</button> <button class="secondary small" onclick="openDrawer('ingredient', '${i.id}')">✎</button> <button class="danger small" onclick="deleteIngredient('${i.id}')">✕</button></td></tr>`).join('') + `</table>`;
+                f.map(i => `<tr><td><b>${i.name}</b></td><td>${i.brand || '—'}</td><td>${i.category}</td><td>${parseFloat(i.price.toFixed(2))} ₽ / ${parseFloat(i.weight.toFixed(2))} ${i.unit}</td><td style="color:var(--primary); font-weight:700;">${parseFloat(i.pricePerUnit.toFixed(3))} ₽</td><td style="color:${i.stock > 0 ? 'var(--success)' : 'var(--danger)'}; font-weight:700;">${i.stock.toFixed(1)} ${i.unit}</td><td><button class="secondary small" onclick="openPurchaseModal('${i.id}')">📦</button> <button class="secondary small" onclick="openDrawer('ingredient', '${i.id}')">✎</button> <button class="danger small" onclick="deleteIngredient('${i.id}')">✕</button></td></tr>`).join('') + `</table>`;
             }
         }
 
@@ -881,7 +886,7 @@
                     <div class="item-card">
                         <div class="item-header">
                             <div><div class="item-title">${i.name}</div><div class="item-subtitle">Выход: ${i.output} г | Потери: ${i.loss}%</div></div>
-                            <div class="item-price">${i.pricePerUnit.toFixed(3)} ₽ / г</div>
+                            <div class="item-price">${parseFloat(i.pricePerUnit.toFixed(3))} ₽ / г</div>
                         </div>
                         <div class="stock-badge" style="justify-content: flex-end; border-top: none;">
                             <div style="display: flex; gap: 8px;">
@@ -893,7 +898,7 @@
             } else {
                 c.className = 'table-container';
                 c.innerHTML = `<table class="table-view"><tr><th>Название</th><th>Выход</th><th>Потери</th><th>Цена за 1 г</th><th></th></tr>` + 
-                f.map(i => `<tr><td><b>${i.name}</b></td><td>${i.output} г</td><td>${i.loss}%</td><td style="color:var(--primary); font-weight:700;">${i.pricePerUnit.toFixed(3)} ₽</td><td><button class="secondary small" onclick="openDrawer('component', '${i.id}')">✎</button> <button class="danger small" onclick="deleteComponent('${i.id}')">✕</button></td></tr>`).join('') + `</table>`;
+                f.map(i => `<tr><td><b>${i.name}</b></td><td>${i.output} г</td><td>${i.loss}%</td><td style="color:var(--primary); font-weight:700;">${parseFloat(i.pricePerUnit.toFixed(3))} ₽</td><td><button class="secondary small" onclick="openDrawer('component', '${i.id}')">✎</button> <button class="danger small" onclick="deleteComponent('${i.id}')">✕</button></td></tr>`).join('') + `</table>`;
             }
         }
 
@@ -978,10 +983,10 @@
                                 <div class="item-title">${i.name}</div>
                                 <div class="item-subtitle">Выход: ${i.output} шт</div>
                             </div>
-                            <div class="item-price">${i.pricePerUnit.toFixed(2)} ₽</div>
+                            <div class="item-price">${parseFloat(i.pricePerUnit.toFixed(2))} ₽</div>
                         </div>
                         <div style="display:flex; gap:16px; font-size:13px; color:var(--text-muted); margin-bottom:12px;">
-                            <span>Себест.: <b style="color:var(--text-main);">${i.costPerUnit.toFixed(2)} ₽</b></span>
+                            <span>Себест.: <b style="color:var(--text-main);">${parseFloat(i.costPerUnit.toFixed(2))} ₽</b></span>
                             <span>Маржа: <b style="color:${color};">${i.marginPercent.toFixed(1)}%</b></span>
                         </div>
                         <div style="display:flex; gap:8px; margin-top:auto; padding-top:12px; border-top:1px dashed var(--border-color);">
@@ -999,8 +1004,8 @@
                     return `<tr>
                         <td><b>${i.name}</b></td>
                         <td>${i.output} шт</td>
-                        <td>${i.costPerUnit.toFixed(2)} ₽</td>
-                        <td style="color:var(--primary); font-weight:700;">${i.pricePerUnit.toFixed(2)} ₽</td>
+                        <td>${parseFloat(i.costPerUnit.toFixed(2))} ₽</td>
+                        <td style="color:var(--primary); font-weight:700;">${parseFloat(i.pricePerUnit.toFixed(2))} ₽</td>
                         <td><span style="background:${i.marginPercent < 20 ? '#fee2e2' : '#d1fae5'}; color:${color}; padding:4px 8px; border-radius:6px; font-weight:700;">${i.marginPercent.toFixed(1)}%</span></td>
                         <td><button class="secondary small" onclick="openLabel('${i.id}')">🏷️</button></td>
                         <td><button class="secondary small" onclick="openDrawer('product', '${i.id}')">✎</button> <button class="danger small" onclick="deleteProduct('${i.id}')">✕</button></td>
@@ -1021,7 +1026,6 @@
                 }
             });
             
-            // Сортируем ингредиенты по убыванию веса, исключаем упаковку
             const sortedIngs = Array.from(uniqueIngs.entries())
                 .filter(([name]) => {
                     const ing = ingredients.find(i => i.name === name);
@@ -1093,9 +1097,8 @@
             const prod = products.find(p => p.id === prodId);
             const totalCost = prod.costPerUnit * qty;
             const profit = revenue - totalCost;
-            const outputRatio = qty / (prod.output || 1); // КОЭФФИЦИЕНТ ВЫХОДА
+            const outputRatio = qty / (prod.output || 1);
 
-            // Списание со склада
             prod.composition.forEach(item => {
                 if (item.type === 'ing') {
                     const ing = ingredients.find(i => i.name === item.name);
@@ -1249,7 +1252,7 @@
 
             const prod = products.find(p => p.name === order.prodName);
             if (prod) {
-                const outputRatio = order.qty / (prod.output || 1); // КОЭФФИЦИЕНТ ВЫХОДА
+                const outputRatio = order.qty / (prod.output || 1);
                 prod.composition.forEach(item => {
                     if (item.type === 'ing') {
                         const ing = ingredients.find(i => i.name === item.name);
@@ -1473,7 +1476,6 @@
                 
                 if (unsubscribe) unsubscribe();
 
-                // Подключаемся к базе данных пользователя в реальном времени
                 unsubscribe = db.collection('users').doc(user.uid).onSnapshot(doc => {
                     if (doc.exists) {
                         const data = doc.data();
@@ -1482,7 +1484,6 @@
                         products = data.products || [];
                         orders = data.orders || [];
                     } else {
-                        // Первый вход: ищем в локальном хранилище именно для этого UID
                         const localIng = JSON.parse(localStorage.getItem(`cp_${user.uid}_ingredients`)) || [];
                         if (localIng.length > 0) {
                             ingredients = localIng;
@@ -1492,7 +1493,6 @@
                             saveData();
                             showToast('Локальные данные перенесены в облако!');
                         } else {
-                            // Проверка на старый формат (до обновления) - если есть, переносим и удаляем
                             const legacyIng = JSON.parse(localStorage.getItem('cp_ingredients')) || [];
                             if(legacyIng.length > 0) {
                                 ingredients = legacyIng;
@@ -1501,7 +1501,7 @@
                                 orders = JSON.parse(localStorage.getItem('cp_orders')) || [];
                                 saveData();
                                 showToast('Старые данные перенесены в ваш аккаунт!');
-                                localStorage.removeItem('cp_ingredients'); // Очистка старого
+                                localStorage.removeItem('cp_ingredients');
                             }
                         }
                     }
@@ -1516,7 +1516,6 @@
                 mainWrapper.style.display = 'none';
                 if(sidebar) sidebar.style.display = 'none';
                 
-                // Очищаем данные из памяти при выходе, чтобы не было утечки
                 ingredients = []; components = []; products = []; orders = [];
                 
                 if (unsubscribe) {
