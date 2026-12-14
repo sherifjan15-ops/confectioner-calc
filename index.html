@@ -160,6 +160,17 @@
         .row > div { min-width: 0; }
         .row input, .row select { width: 100%; box-sizing: border-box; }
 
+        /* --- ГРУППЫ И ПОМЕТКИ В ФОРМАХ --- */
+        .req { color: var(--danger); margin-left: 3px; font-weight: 700; }
+        .opt { color: var(--text-light); font-weight: 400; margin-left: 5px; font-size: 11px; }
+        .section-label {
+            font-size: 11px; font-weight: 700; text-transform: uppercase;
+            letter-spacing: 0.8px; color: var(--text-muted);
+            margin: 18px 0 12px; padding-bottom: 6px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .section-label:first-child { margin-top: 0; }
+
         /* --- СОСТАВ --- */
         .composition-box { background: var(--bg-body); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 20px; margin-bottom: 24px; }
         .comp-item { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--border-color); font-size: 14px; font-weight: 500; }
@@ -450,32 +461,37 @@
         <div class="drawer-body">
             <!-- Форма Ингредиента -->
             <div id="drawer-ingredient-form" class="drawer-section">
+                <div class="section-label">Основное</div>
                 <div class="row">
-                    <div class="form-group"><label>Название *</label><input type="text" id="ing-name" placeholder="Например: Масло сливочное"></div>
-                    <div class="form-group"><label>Бренд</label><input type="text" id="ing-brand" placeholder="Например: Простоквашино"></div>
+                    <div class="form-group"><label>Название <span class="req">*</span></label><input type="text" id="ing-name" placeholder="Например: Масло сливочное"></div>
+                    <div class="form-group"><label>Бренд <span class="opt">опц.</span></label><input type="text" id="ing-brand" placeholder="Например: Простоквашино"></div>
                 </div>
+                <div class="form-group"><label>Категория</label><select id="ing-category"><option value="мука">Мука</option><option value="шоколад">Шоколад</option><option value="молочка">Молочка</option><option value="упаковка">Упаковка</option><option value="прочее">Прочее</option></select></div>
+
+                <div class="section-label">Упаковка и цена</div>
                 <div class="row">
-                    <div class="form-group"><label>Категория</label><select id="ing-category"><option value="мука">Мука</option><option value="шоколад">Шоколад</option><option value="молочка">Молочка</option><option value="упаковка">Упаковка</option><option value="прочее">Прочее</option></select></div>
-                    <div class="form-group"></div>
+                    <div class="form-group"><label>Цена упаковки (₽) <span class="req">*</span></label><input type="number" id="ing-price" placeholder="0"></div>
+                    <div class="form-group"><label>Вес упаковки <span class="req">*</span></label><input type="number" id="ing-weight" placeholder="0"></div>
+                    <div class="form-group"><label>Единица <span class="req">*</span></label><select id="ing-unit"><option value="г">грамм</option><option value="кг">кг</option><option value="мл">мл</option><option value="л">л</option><option value="шт">шт</option></select></div>
                 </div>
-                <div class="row">
-                    <div class="form-group"><label>Цена упаковки (₽) *</label><input type="number" id="ing-price" placeholder="0"></div>
-                    <div class="form-group"><label>Вес упаковки *</label><input type="number" id="ing-weight" placeholder="0"></div>
-                    <div class="form-group"><label>Единица *</label><select id="ing-unit"><option value="г">грамм</option><option value="кг">кг</option><option value="мл">мл</option><option value="л">л</option><option value="шт">шт</option></select></div>
-                </div>
-                <div class="form-group"><label>Остаток на складе (в тех же единицах)</label><input type="number" id="ing-stock" placeholder="0"></div>
+
+                <div class="section-label">Склад</div>
+                <div class="form-group"><label>Остаток на складе <span class="opt">опц.</span></label><input type="number" id="ing-stock" placeholder="0"></div>
+
                 <button class="primary" onclick="saveIngredient()" style="width: 100%; margin-top: 16px;">Сохранить</button>
             </div>
 
             <!-- Форма Компонента -->
             <div id="drawer-component-form" class="drawer-section">
+                <div class="section-label">Основное</div>
                 <div class="row">
-                    <div class="form-group"><label>Название *</label><input type="text" id="comp-name" placeholder="Крем Шарлотт"></div>
-                    <div class="form-group"><label>Выход (вес) *</label><input type="number" id="comp-output" placeholder="500"></div>
-                    <div class="form-group"><label>Потери (%)</label><input type="number" id="comp-loss" placeholder="0"></div>
+                    <div class="form-group"><label>Название <span class="req">*</span></label><input type="text" id="comp-name" placeholder="Крем Шарлотт"></div>
+                    <div class="form-group"><label>Выход (вес) <span class="req">*</span></label><input type="number" id="comp-output" placeholder="500"></div>
+                    <div class="form-group"><label>Потери (%) <span class="opt">опц.</span></label><input type="number" id="comp-loss" placeholder="0"></div>
                 </div>
+
+                <div class="section-label">Состав</div>
                 <div class="composition-box">
-                    <h4 style="font-size: 13px; font-weight: 700; margin-bottom: 12px; color: var(--text-muted);">СОСТАВ:</h4>
                     <ul id="comp-current-list" style="list-style: none;"></ul>
                     <div class="total-row"><span>Итого вес:</span> <span id="comp-total-weight">0</span> г</div>
                 </div>
@@ -484,14 +500,17 @@
                     <div class="form-group" style="flex: 1; margin-bottom: 0;"><label>Кол-во</label><input type="number" id="comp-ing-qty" placeholder="0"></div>
                     <button class="secondary" onclick="addToComposition()" style="height: 48px;">+</button>
                 </div>
+
                 <button class="primary" onclick="saveComponent()" style="width: 100%; margin-top: 24px;">Сохранить</button>
             </div>
 
             <!-- Форма Изделия -->
             <div id="drawer-product-form" class="drawer-section">
-                <div class="form-group"><label>Название *</label><input type="text" id="prod-name" placeholder="Торт Наполеон"></div>
+                <div class="section-label">Основное</div>
+                <div class="form-group"><label>Название <span class="req">*</span></label><input type="text" id="prod-name" placeholder="Торт Наполеон"></div>
+
+                <div class="section-label">Состав на партию</div>
                 <div class="composition-box">
-                    <h4 style="font-size: 13px; font-weight: 700; margin-bottom: 12px; color: var(--text-muted);">СОСТАВ:</h4>
                     <ul id="prod-current-list" style="list-style: none;"></ul>
                 </div>
                 <div class="row" style="align-items: flex-end;">
@@ -499,29 +518,35 @@
                     <div class="form-group" style="flex: 1; margin-bottom: 0;"><label>Кол-во</label><input type="number" id="prod-ing-qty" placeholder="0"></div>
                     <button class="secondary" onclick="addToProductComposition()" style="height: 48px;">+</button>
                 </div>
-                <hr style="border: none; border-top: 1px solid var(--border-color); margin: 24px 0;">
+
+                <div class="section-label">Выход и цена</div>
                 <div class="row">
-                    <div class="form-group"><label>Выход (шт) *</label><input type="number" id="prod-output" value="1"></div>
-                    <div class="form-group"><label>Вес готового (г)</label><input type="number" id="prod-weight" placeholder="0"></div>
-                    <div class="form-group"><label>Наценка (%) *</label><input type="number" id="prod-markup" value="150"></div>
-                    <div class="form-group"><label>Цена вручную (₽)</label><input type="number" id="prod-manual-price" placeholder="Пусто = по наценке"></div>
+                    <div class="form-group"><label>Выход (шт) <span class="req">*</span></label><input type="number" id="prod-output" value="1"></div>
+                    <div class="form-group"><label>Вес готового (г) <span class="opt">опц.</span></label><input type="number" id="prod-weight" placeholder="0"></div>
+                    <div class="form-group"><label>Наценка (%) <span class="req">*</span></label><input type="number" id="prod-markup" value="150"></div>
+                    <div class="form-group"><label>Цена вручную <span class="opt">опц.</span></label><input type="number" id="prod-manual-price" placeholder="Пусто = по наценке"></div>
+                </div>
+
+                <div class="section-label">Работа и прочее</div>
+                <div class="row">
+                    <div class="form-group"><label>Время (часы) <span class="opt">опц.</span></label><input type="number" id="prod-labor-hours" placeholder="0"></div>
+                    <div class="form-group"><label>Ставка (₽/час) <span class="opt">опц.</span></label><input type="number" id="prod-labor-rate" placeholder="600"></div>
                 </div>
                 <div class="row">
-                    <div class="form-group"><label>Срок годности</label><input type="number" id="prod-shelf-life" placeholder="24"></div>
+                    <div class="form-group"><label>Электричество (₽) <span class="opt">опц.</span></label><input type="number" id="prod-electricity" placeholder="0"></div>
+                    <div class="form-group"><label>Амортизация (₽) <span class="opt">опц.</span></label><input type="number" id="prod-amortization" placeholder="0"></div>
+                </div>
+
+                <div class="section-label">Хранение и этикетка</div>
+                <div class="row">
+                    <div class="form-group"><label>Срок годности <span class="opt">опц.</span></label><input type="number" id="prod-shelf-life" placeholder="24"></div>
                     <div class="form-group"><label>Ед. измерения</label><select id="prod-shelf-unit"><option value="часов">часов</option><option value="суток">суток</option><option value="месяцев">месяцев</option></select></div>
                 </div>
                 <div class="row">
-                    <div class="form-group"><label>Температура от (°C)</label><input type="number" id="prod-temp-min" placeholder="2"></div>
-                    <div class="form-group"><label>Температура до (°C)</label><input type="number" id="prod-temp-max" placeholder="6"></div>
+                    <div class="form-group"><label>Температура от (°C) <span class="opt">опц.</span></label><input type="number" id="prod-temp-min" placeholder="2"></div>
+                    <div class="form-group"><label>Температура до (°C) <span class="opt">опц.</span></label><input type="number" id="prod-temp-max" placeholder="6"></div>
                 </div>
-                <div class="row">
-                    <div class="form-group"><label>Время (часы)</label><input type="number" id="prod-labor-hours" placeholder="0"></div>
-                    <div class="form-group"><label>Ставка (₽/час)</label><input type="number" id="prod-labor-rate" placeholder="600"></div>
-                </div>
-                <div class="row">
-                    <div class="form-group"><label>Электричество (₽)</label><input type="number" id="prod-electricity" placeholder="0"></div>
-                    <div class="form-group"><label>Амортизация (₽)</label><input type="number" id="prod-amortization" placeholder="0"></div>
-                </div>
+
                 <button class="primary" onclick="saveProduct()" style="width: 100%; margin-top: 16px;">Рассчитать и сохранить</button>
             </div>
         </div>
