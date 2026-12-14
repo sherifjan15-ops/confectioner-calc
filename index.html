@@ -55,6 +55,10 @@
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
         body { background-color: var(--bg-body); color: var(--text-main); display: flex; height: 100vh; overflow: hidden; font-size: 15px; transition: 0.3s; }
 
+        /* --- ИКОНКИ --- */
+        .ic { width: 16px; height: 16px; flex: none; stroke: currentColor; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; vertical-align: -3px; }
+        .num { font-variant-numeric: tabular-nums; }
+
         /* --- БОКОВОЕ МЕНЮ --- */
         .sidebar { width: 260px; background-color: var(--bg-sidebar); border-right: 1px solid var(--border-color); display: flex; flex-direction: column; padding: 24px 12px; z-index: 10; transition: 0.3s; }
         .logo { font-size: 26px; justify-content: center; padding: 0 0 32px 0; font-weight: 800; color: var(--text-main); display: flex; align-items: center; gap: 10px; letter-spacing: -0.5px; font-family: 'Georgia', serif; font-style: italic; }
@@ -69,7 +73,7 @@
         .search-box { position: relative; width: 350px; }
         .search-box input { width: 100%; padding: 10px 16px 10px 40px; border: 1px solid var(--border-strong); border-radius: 100px; background: var(--bg-input); color: var(--text-main); font-size: 14px; outline: none; transition: 0.2s; }
         .search-box input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-soft); background: var(--bg-card); }
-        .search-icon { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--text-muted); font-size: 14px; }
+        .search-icon { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--text-muted); display: flex; }
         .view-controls { display: flex; gap: 4px; background: var(--bg-input); padding: 4px; border-radius: var(--radius-md); }
         .view-btn { background: transparent; border: none; padding: 8px 16px; border-radius: var(--radius-sm); cursor: pointer; color: var(--text-muted); font-size: 13px; font-weight: 600; transition: 0.2s; }
         .view-btn.active { background: var(--bg-card); color: var(--text-main); box-shadow: var(--shadow-sm); }
@@ -101,10 +105,16 @@
         button.help-btn { background: transparent; color: var(--text-muted); border: 1px solid var(--border-color); padding: 8px 16px; border-radius: 100px; font-size: 13px; }
         [data-theme="dark"] button.primary { color: #201810; }
 
+        /* Кнопка-иконка */
+        .btn-icon { width: 30px; height: 30px; display: inline-flex; align-items: center; justify-content: center; padding: 0; border: 1px solid var(--border-strong); border-radius: 8px; background: var(--bg-card); color: var(--text-muted); cursor: pointer; transition: all 0.15s; flex: none; }
+        .btn-icon:hover { color: var(--text-main); background: var(--bg-hover); }
+        .btn-icon.danger:hover { color: var(--danger); border-color: var(--danger); background: var(--danger-soft); }
+        .btn-icon.sm { width: 26px; height: 26px; border-radius: 6px; }
+
         /* --- ДАШБОРД --- */
         .dashboard-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; margin-bottom: 24px; }
         .dash-card { background: var(--bg-card); border-radius: var(--radius-xl); padding: 24px; box-shadow: var(--shadow-md); border: 1px solid var(--border-color); }
-        .dash-card h3 { font-size: 14px; color: var(--text-muted); margin-bottom: 16px; font-weight: 600; text-transform: uppercase; }
+        .dash-card h3 { font-size: 14px; color: var(--text-muted); margin-bottom: 16px; font-weight: 600; text-transform: uppercase; display: flex; align-items: center; gap: 8px; }
         .dash-big-number { font-size: 36px; font-weight: 800; color: var(--success); letter-spacing: -1px; font-variant-numeric: tabular-nums; }
         .alert-list { list-style: none; }
         .alert-item { padding: 12px 16px; border-radius: var(--radius-md); margin-bottom: 8px; font-size: 14px; font-weight: 500; display: flex; justify-content: space-between; align-items: center; }
@@ -120,6 +130,7 @@
         .item-subtitle { font-size: 13px; color: var(--text-muted); font-weight: 500; }
         .item-price { font-weight: 700; color: var(--primary); font-size: 16px; white-space: nowrap; background: var(--primary-soft); padding: 4px 10px; border-radius: 100px; font-variant-numeric: tabular-nums; }
         .stock-badge { font-size: 13px; font-weight: 600; margin-top: auto; padding-top: 12px; border-top: 1px dashed var(--border-color); display: flex; align-items: center; justify-content: space-between; }
+        .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; vertical-align: 1px; }
 
         /* --- ТАБЛИЧНЫЙ ВИД --- */
         .table-container { background: var(--bg-card); border-radius: var(--radius-xl); border: 1px solid var(--border-color); overflow: hidden; box-shadow: var(--shadow-md); width: 100%; max-width: 100vw; overflow-x: auto; -webkit-overflow-scrolling: touch; }
@@ -166,7 +177,7 @@
         .modal.show { display: flex; }
         .modal-content { background: var(--bg-card); border-radius: var(--radius-xl); width: 100%; max-width: 500px; max-height: 85vh; display: flex; flex-direction: column; box-shadow: var(--shadow-lg); animation: slideUp 0.3s; }
         .modal-header { padding: 24px 32px; border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; }
-        .modal-header h3 { font-size: 20px; font-weight: 800; font-family: 'Georgia', serif; }
+        .modal-header h3 { font-size: 20px; font-weight: 800; font-family: 'Georgia', serif; display: flex; align-items: center; gap: 10px; }
         .modal-body { padding: 32px; overflow-y: auto; font-size: 15px; line-height: 1.7; }
         
         /* Печать этикетки */
@@ -221,6 +232,27 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body>
+
+<!-- SVG-спрайт иконок -->
+<svg style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false">
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16Z"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V5h6v2M6 7l1 13h10l1-13"/></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 12V5a2 2 0 0 1 2-2h7l9 9-9 9-9-9Z"/><circle cx="8" cy="8" r="1.4"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><path d="M4 8l8-4 8 4v8l-8 4-8-4Z"/><path d="M4 8l8 4 8-4M12 12v8"/></symbol>
+    <symbol id="i-printer" viewBox="0 0 24 24"><path d="M7 9V4h10v5M7 18H5v-6h14v6h-2"/><rect x="7" y="14" width="10" height="6"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M8 11l4 4 4-4M5 20h14"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 20V9M8 13l4-4 4 4M5 4h14"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 4 2c-.9.6-1.5 1.1-1.5 2.5"/><circle cx="12" cy="17" r="0.5" fill="currentColor"/></symbol>
+    <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18h1.5a2 2 0 0 0 1.5-3.3 2 2 0 0 1 1.5-3.2H18a3 3 0 0 0 3-3c0-4.6-4-8.5-9-8.5Z"/><circle cx="7.5" cy="10.5" r="1"/><circle cx="10.5" cy="7.5" r="1"/><circle cx="14.5" cy="7.5" r="1"/></symbol>
+    <symbol id="i-logout" viewBox="0 0 24 24"><path d="M15 4h4v16h-4M10 12h10M17 8l4 4-4 4"/><path d="M9 4H5v16h4"/></symbol>
+    <symbol id="i-warning" viewBox="0 0 24 24"><path d="M12 3l10 18H2L12 3Z"/><path d="M12 10v5"/><circle cx="12" cy="18" r="0.5" fill="currentColor"/></symbol>
+    <symbol id="i-cart" viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.5 12h11L21 7H6"/></symbol>
+    <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M5 4h14v17l-3-2-2 2-2-2-2 2-2-2-3 2Z"/><path d="M9 9h6M9 13h4"/></symbol>
+</svg>
+
     <!-- ЭКРАН ВХОДА -->
     <div id="auth-screen" style="display: none; position: fixed; inset: 0; background: var(--bg-body); z-index: 9999; justify-content: center; align-items: center; padding: 20px;">
         <div class="item-card" style="width: 100%; max-width: 400px; padding: 32px; text-align: center;">
@@ -258,7 +290,7 @@
         <!-- ВЕРХНЯЯ ПАНЕЛЬ -->
         <header class="top-header">
             <div class="search-box">
-                <span class="search-icon">🔍</span>
+                <span class="search-icon"><svg class="ic"><use href="#i-search"/></svg></span>
                 <input type="text" id="global-search" placeholder="Поиск по базе..." oninput="handleSearch(this.value)">
             </div>
             <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
@@ -291,11 +323,11 @@
                 </div>
                 <div class="dashboard-grid">
                     <div class="dash-card">
-                        <h3 style="color:var(--danger);">⚠️ Низкая маржа (менее 20%)</h3>
+                        <h3 style="color:var(--danger);"><svg class="ic"><use href="#i-warning"/></svg> Низкая маржа (менее 20%)</h3>
                         <ul class="alert-list" id="dash-low-margin"><li style="color:var(--text-muted); font-size:14px;">Все отлично</li></ul>
                     </div>
                     <div class="dash-card">
-                        <h3 style="color:var(--warning);">📦 Закончился склад</h3>
+                        <h3 style="color:var(--warning);"><svg class="ic"><use href="#i-box"/></svg> Закончился склад</h3>
                         <ul class="alert-list" id="dash-low-stock"><li style="color:var(--text-muted); font-size:14px;">Склад полон</li></ul>
                     </div>
                 </div>
@@ -306,7 +338,7 @@
                 <div class="page-header">
                     <h2>Ингредиенты</h2>
                     <div class="header-actions">
-                        <button class="help-btn" onclick="showHelp('ingredients')">❓ Справка</button>
+                        <button class="help-btn" onclick="showHelp('ingredients')"><svg class="ic"><use href="#i-help"/></svg> Справка</button>
                         <button class="primary" onclick="openDrawer('ingredient')">+ Добавить</button>
                     </div>
                 </div>
@@ -318,7 +350,7 @@
                 <div class="page-header">
                     <h2>Компоненты</h2>
                     <div class="header-actions">
-                        <button class="help-btn" onclick="showHelp('components')">❓ Справка</button>
+                        <button class="help-btn" onclick="showHelp('components')"><svg class="ic"><use href="#i-help"/></svg> Справка</button>
                         <button class="primary" onclick="openDrawer('component')">+ Создать</button>
                     </div>
                 </div>
@@ -330,8 +362,8 @@
                 <div class="page-header">
                     <h2>Изделия</h2>
                     <div class="header-actions">
-                        <button class="help-btn" onclick="showHelp('products')">❓ Справка</button>
-                        <button class="secondary" onclick="openShoppingModal()">🛒 Список покупок</button>
+                        <button class="help-btn" onclick="showHelp('products')"><svg class="ic"><use href="#i-help"/></svg> Справка</button>
+                        <button class="secondary" onclick="openShoppingModal()"><svg class="ic"><use href="#i-cart"/></svg> Список покупок</button>
                         <button class="primary" onclick="openDrawer('product')">+ Создать</button>
                     </div>
                 </div>
@@ -343,14 +375,14 @@
                 <div class="page-header">
                     <h2>Заказы</h2>
                     <div class="header-actions">
-                        <button class="help-btn" onclick="showHelp('orders')">❓ Справка</button>
-                        <button class="primary" onclick="printSalesReport()">📄 Сформировать отчет</button>
+                        <button class="help-btn" onclick="showHelp('orders')"><svg class="ic"><use href="#i-help"/></svg> Справка</button>
+                        <button class="primary" onclick="printSalesReport()"><svg class="ic"><use href="#i-printer"/></svg> Сформировать отчет</button>
                     </div>
                 </div>
                 <div class="dash-card" style="margin-bottom: 24px; display: flex; gap: 40px; flex-wrap: wrap;">
-                    <div><span style="font-size: 13px; color: var(--text-muted); font-weight: 600;">ВЫРУЧКА</span><br><span style="font-size: 28px; font-weight: 800; color: var(--success);" id="total-revenue">0.00 ₽</span></div>
-                    <div><span style="font-size: 13px; color: var(--text-muted); font-weight: 600;">ЗАТРАТЫ</span><br><span style="font-size: 28px; font-weight: 800; color: var(--danger);" id="total-cost">0.00 ₽</span></div>
-                    <div><span style="font-size: 13px; color: var(--text-muted); font-weight: 600;">ПРИБЫЛЬ</span><br><span style="font-size: 28px; font-weight: 800; color: var(--primary);" id="total-profit">0.00 ₽</span></div>
+                    <div><span style="font-size: 13px; color: var(--text-muted); font-weight: 600;">ВЫРУЧКА</span><br><span style="font-size: 28px; font-weight: 800; color: var(--success); font-variant-numeric: tabular-nums;" id="total-revenue">0.00 ₽</span></div>
+                    <div><span style="font-size: 13px; color: var(--text-muted); font-weight: 600;">ЗАТРАТЫ</span><br><span style="font-size: 28px; font-weight: 800; color: var(--danger); font-variant-numeric: tabular-nums;" id="total-cost">0.00 ₽</span></div>
+                    <div><span style="font-size: 13px; color: var(--text-muted); font-weight: 600;">ПРИБЫЛЬ</span><br><span style="font-size: 28px; font-weight: 800; color: var(--primary); font-variant-numeric: tabular-nums;" id="total-profit">0.00 ₽</span></div>
                 </div>
                 <div class="item-card" style="margin-bottom: 24px;">
                     <h3 style="margin-bottom: 20px; font-size: 18px;">Добавить заказ</h3>
@@ -367,7 +399,7 @@
                 </div>
                 <div class="item-card" style="margin-top: 24px;">
                     <div onclick="toggleOrdersHistory()" style="display: flex; justify-content: space-between; align-items: center; cursor: pointer; user-select: none;">
-                        <h3 style="margin: 0; font-size: 18px;">📋 История заказов (<span id="orders-count">0</span>)</h3>
+                        <h3 style="margin: 0; font-size: 18px; display: flex; align-items: center; gap: 8px;"><svg class="ic"><use href="#i-receipt"/></svg> История заказов (<span id="orders-count">0</span>)</h3>
                         <span id="orders-arrow" style="font-size: 20px; transition: 0.3s; display: inline-block;">▼</span>
                     </div>
                     <div id="orders-history-wrapper" style="display: none; margin-top: 20px;">
@@ -384,21 +416,21 @@
                 <div class="page-header"><h2>Настройки</h2></div>
                 <div class="item-card" style="margin-bottom: 24px;">
                     <h3 style="margin-bottom: 20px; font-size: 18px;">Оформление</h3>
-                    <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 16px;">Темы можно переключать кружками в шапке или кнопкой ниже: Светлая → Тёмная → Крафт → Шалфей.</p>
-                    <button class="primary" onclick="cycleTheme()" style="width: auto;">🎨 Сменить тему</button>
+                    <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 16px;">Темы переключаются кружками в шапке или кнопкой ниже: Светлая → Тёмная → Крафт → Шалфей.</p>
+                    <button class="primary" onclick="cycleTheme()" style="width: auto;"><svg class="ic"><use href="#i-palette"/></svg> Сменить тему</button>
                 </div>
                 <div class="item-card" style="margin-bottom: 24px;">
                     <h3 style="margin-bottom: 20px; font-size: 18px;">Резервная копия</h3>
-                    <div style="display: flex; gap: 16px;">
-                        <button class="success" onclick="exportData()">⬇️ Экспорт</button>
-                        <label class="primary" style="cursor: pointer; display: inline-flex; align-items: center; padding: 10px 20px; border-radius: var(--radius-md); font-weight: 600; font-size: 14px;">
-                            ⬆️ Импорт<input type="file" id="import-file" accept=".json" style="display: none;" onchange="importData(event)">
+                    <div style="display: flex; gap: 16px; flex-wrap: wrap;">
+                        <button class="success" onclick="exportData()"><svg class="ic"><use href="#i-download"/></svg> Экспорт</button>
+                        <label class="primary" style="cursor: pointer; display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px; border-radius: var(--radius-md); font-weight: 600; font-size: 14px;">
+                            <svg class="ic"><use href="#i-upload"/></svg> Импорт<input type="file" id="import-file" accept=".json" style="display: none;" onchange="importData(event)">
                         </label>
                     </div>
                 </div>
                 <div class="item-card" style="margin-bottom: 24px;">
                     <h3 style="margin-bottom: 20px; font-size: 18px;">Аккаунт</h3>
-                    <button class="secondary" onclick="logoutUser()" style="width: auto;">🚪 Выйти из аккаунта</button>
+                    <button class="secondary" onclick="logoutUser()" style="width: auto;"><svg class="ic"><use href="#i-logout"/></svg> Выйти из аккаунта</button>
                 </div>
                 <div class="item-card" style="border-color: var(--danger-soft);">
                     <h3 style="margin-bottom: 20px; font-size: 18px; color: var(--danger);">Опасная зона</h3>
@@ -413,7 +445,7 @@
     <aside class="drawer" id="form-drawer">
         <div class="drawer-header">
             <h2 id="drawer-title">Добавление</h2>
-            <button class="secondary" style="padding: 8px; border-radius: 50%;" onclick="closeDrawer()">✕</button>
+            <button class="btn-icon" onclick="closeDrawer()" aria-label="Закрыть"><svg class="ic"><use href="#i-x"/></svg></button>
         </div>
         <div class="drawer-body">
             <!-- Форма Ингредиента -->
@@ -498,7 +530,7 @@
     <!-- МОДАЛКА: СПИСОК ПОКУПОК -->
     <div id="shopping-modal" class="modal">
         <div class="modal-content">
-            <div class="modal-header"><h3>🛒 Список покупок</h3><button class="secondary" style="padding: 8px; border-radius: 50%;" onclick="closeShoppingModal()">✕</button></div>
+            <div class="modal-header"><h3><svg class="ic"><use href="#i-cart"/></svg> Список покупок</h3><button class="btn-icon" onclick="closeShoppingModal()" aria-label="Закрыть"><svg class="ic"><use href="#i-x"/></svg></button></div>
             <div class="modal-body">
                 <p style="margin-bottom: 20px; font-size: 14px; color: var(--text-muted);">Укажите количество изделий для расчета:</p>
                 <div id="shopping-inputs"></div>
@@ -509,7 +541,7 @@
             </div>
             <div style="padding: 20px; border-top: 1px solid var(--border-color); display: flex; gap: 12px;">
                 <button class="primary" onclick="generateShoppingList()">Сформировать</button>
-                <button class="secondary" id="print-shop-btn" style="display: none;" onclick="printShoppingList()">🖨️ Печать</button>
+                <button class="secondary" id="print-shop-btn" style="display: none;" onclick="printShoppingList()"><svg class="ic"><use href="#i-printer"/></svg> Печать</button>
             </div>
         </div>
     </div>
@@ -517,12 +549,12 @@
     <!-- МОДАЛКА: ЭТИКЕТКА -->
     <div id="label-modal" class="modal">
         <div class="modal-content">
-            <div class="modal-header"><h3>🏷️ Предпросмотр этикетки</h3><button class="secondary" style="padding: 8px; border-radius: 50%;" onclick="closeLabelModal()">✕</button></div>
+            <div class="modal-header"><h3><svg class="ic"><use href="#i-tag"/></svg> Предпросмотр этикетки</h3><button class="btn-icon" onclick="closeLabelModal()" aria-label="Закрыть"><svg class="ic"><use href="#i-x"/></svg></button></div>
             <div class="modal-body" style="background: var(--bg-body); display: flex; justify-content: center;">
                 <div id="label-content" class="label-preview" style="width: 100%; max-width: 350px; background: #fff;"></div>
             </div>
             <div style="padding: 20px; border-top: 1px solid var(--border-color); text-align: right;">
-                <button class="primary" onclick="printLabel()">🖨️ Распечатать</button>
+                <button class="primary" onclick="printLabel()"><svg class="ic"><use href="#i-printer"/></svg> Распечатать</button>
             </div>
         </div>
     </div>
@@ -530,7 +562,7 @@
     <!-- МОДАЛКА: ЗАКУПКА -->
     <div id="purchase-modal" class="modal">
         <div class="modal-content">
-            <div class="modal-header"><h3>📦 Закупка</h3><button class="secondary" style="padding: 8px; border-radius: 50%;" onclick="closePurchaseModal()">✕</button></div>
+            <div class="modal-header"><h3><svg class="ic"><use href="#i-box"/></svg> Закупка</h3><button class="btn-icon" onclick="closePurchaseModal()" aria-label="Закрыть"><svg class="ic"><use href="#i-x"/></svg></button></div>
             <div class="modal-body">
                 <h4 id="purchase-ing-name" style="margin-bottom: 20px; color: var(--primary);"></h4>
                 <div class="form-group"><label>Сколько докупили? (<span id="purchase-unit-label"></span>)</label><input type="number" id="purchase-qty" placeholder="Например: 5"></div>
@@ -546,7 +578,7 @@
     <!-- МОДАЛКА: СПРАВКА -->
     <div id="help-modal" class="modal">
         <div class="modal-content">
-            <div class="modal-header"><h3 id="help-title">Справка</h3><button class="secondary" style="padding: 8px; border-radius: 50%;" onclick="closeHelp()">✕</button></div>
+            <div class="modal-header"><h3 id="help-title">Справка</h3><button class="btn-icon" onclick="closeHelp()" aria-label="Закрыть"><svg class="ic"><use href="#i-x"/></svg></button></div>
             <div class="modal-body" id="help-body"></div>
         </div>
     </div>
@@ -588,6 +620,25 @@
         let editItemId = null; 
         let showAllOrders = false; 
         let unsubscribe = null;
+
+        // --- ИКОНКИ ---
+        const ICO = {
+            search: '<svg class="ic"><use href="#i-search"/></svg>',
+            box: '<svg class="ic"><use href="#i-box"/></svg>',
+            pen: '<svg class="ic"><use href="#i-pen"/></svg>',
+            x: '<svg class="ic"><use href="#i-x"/></svg>',
+            trash: '<svg class="ic"><use href="#i-trash"/></svg>',
+            tag: '<svg class="ic"><use href="#i-tag"/></svg>',
+            help: '<svg class="ic"><use href="#i-help"/></svg>',
+            printer: '<svg class="ic"><use href="#i-printer"/></svg>',
+            cart: '<svg class="ic"><use href="#i-cart"/></svg>',
+            receipt: '<svg class="ic"><use href="#i-receipt"/></svg>',
+            warning: '<svg class="ic"><use href="#i-warning"/></svg>',
+            palette: '<svg class="ic"><use href="#i-palette"/></svg>',
+            logout: '<svg class="ic"><use href="#i-logout"/></svg>',
+            download: '<svg class="ic"><use href="#i-download"/></svg>',
+            upload: '<svg class="ic"><use href="#i-upload"/></svg>'
+        };
 
         // --- ТЕМЫ ---
         const THEMES = ['light', 'dark', 'kraft', 'sage'];
@@ -879,11 +930,11 @@
                             <div class="item-price">${parseFloat(i.pricePerUnit.toFixed(3))} ₽</div>
                         </div>
                         <div class="stock-badge" style="color: ${stockColor};">
-                            <span>${i.stock > 0 ? '🟢' : (i.stock < 0 ? '🔴' : '⚪')} Остаток: ${i.stock.toFixed(1)} ${i.unit}</span>
-                            <div style="display: flex; gap: 8px;">
-                                <button class="secondary small" onclick="openPurchaseModal('${i.id}')" title="Добавить закупку">📦</button>
-                                <button class="secondary small" onclick="openDrawer('ingredient', '${i.id}')" title="Редактировать">✏️</button>
-                                <button class="danger small" onclick="deleteIngredient('${i.id}')" title="Удалить">✕</button>
+                            <span><span class="dot" style="background:${stockColor}"></span>Остаток: ${i.stock.toFixed(1)} ${i.unit}</span>
+                            <div style="display: flex; gap: 6px;">
+                                <button class="btn-icon sm" onclick="openPurchaseModal('${i.id}')" title="Добавить закупку">${ICO.box}</button>
+                                <button class="btn-icon sm" onclick="openDrawer('ingredient', '${i.id}')" title="Редактировать">${ICO.pen}</button>
+                                <button class="btn-icon sm danger" onclick="deleteIngredient('${i.id}')" title="Удалить">${ICO.x}</button>
                             </div>
                         </div>
                     </div>`;
@@ -893,7 +944,7 @@
                 c.innerHTML = `<table class="table-view"><tr><th>Название</th><th>Бренд</th><th>Категория</th><th>Упаковка</th><th>Цена за ед.</th><th>Остаток</th><th></th></tr>` + 
                 f.map(i => {
                     const stockColor = i.stock > 0 ? 'var(--success)' : (i.stock < 0 ? 'var(--danger)' : 'var(--text-muted)');
-                    return `<tr><td><b>${i.name}</b></td><td>${i.brand || '—'}</td><td>${i.category}</td><td>${parseFloat(i.price.toFixed(2))} ₽ / ${parseFloat(i.weight.toFixed(2))} ${i.unit}</td><td style="color:var(--primary); font-weight:700;">${parseFloat(i.pricePerUnit.toFixed(3))} ₽</td><td style="color:${stockColor}; font-weight:700;">${i.stock.toFixed(1)} ${i.unit}</td><td><button class="secondary small" onclick="openPurchaseModal('${i.id}')">📦</button> <button class="secondary small" onclick="openDrawer('ingredient', '${i.id}')">✎</button> <button class="danger small" onclick="deleteIngredient('${i.id}')">✕</button></td></tr>`;
+                    return `<tr><td><b>${i.name}</b></td><td>${i.brand || '—'}</td><td>${i.category}</td><td>${parseFloat(i.price.toFixed(2))} ₽ / ${parseFloat(i.weight.toFixed(2))} ${i.unit}</td><td class="num" style="color:var(--primary); font-weight:700;">${parseFloat(i.pricePerUnit.toFixed(3))} ₽</td><td class="num" style="color:${stockColor}; font-weight:700;">${i.stock.toFixed(1)} ${i.unit}</td><td><button class="btn-icon sm" onclick="openPurchaseModal('${i.id}')" title="Закупка">${ICO.box}</button> <button class="btn-icon sm" onclick="openDrawer('ingredient', '${i.id}')" title="Редактировать">${ICO.pen}</button> <button class="btn-icon sm danger" onclick="deleteIngredient('${i.id}')" title="Удалить">${ICO.x}</button></td></tr>`;
                 }).join('') + `</table>`;
             }
         }
@@ -919,7 +970,7 @@
                 let addWeight = c.qty;
                 if(c.unit === 'кг' || c.unit === 'л') addWeight = c.qty * 1000;
                 if(c.unit !== 'шт' && c.unit !== 'мл') total += addWeight; 
-                return `<li class="comp-item"><span>${c.name} <span style="color:var(--text-muted);">(${c.qty} ${c.unit})</span></span><div><span style="font-weight:700; margin-right:12px;">${c.cost.toFixed(2)} ₽</span><button class="danger small" onclick="tempComposition.splice(${i},1); renderTempComp();">✕</button></div></li>`; 
+                return `<li class="comp-item"><span>${c.name} <span style="color:var(--text-muted);">(${c.qty} ${c.unit})</span></span><div><span style="font-weight:700; margin-right:12px;">${c.cost.toFixed(2)} ₽</span><button class="btn-icon sm danger" onclick="tempComposition.splice(${i},1); renderTempComp();">${ICO.x}</button></div></li>`; 
             }).join('');
             document.getElementById('comp-total-weight').innerText = total.toFixed(1);
         }
@@ -957,16 +1008,16 @@
                             <div class="item-price">${parseFloat(i.pricePerUnit.toFixed(3))} ₽ / г</div>
                         </div>
                         <div class="stock-badge" style="justify-content: flex-end; border-top: none;">
-                            <div style="display: flex; gap: 8px;">
-                                <button class="secondary small" onclick="openDrawer('component', '${i.id}')">✏️</button>
-                                <button class="danger small" onclick="deleteComponent('${i.id}')">✕</button>
+                            <div style="display: flex; gap: 6px;">
+                                <button class="btn-icon sm" onclick="openDrawer('component', '${i.id}')" title="Редактировать">${ICO.pen}</button>
+                                <button class="btn-icon sm danger" onclick="deleteComponent('${i.id}')" title="Удалить">${ICO.x}</button>
                             </div>
                         </div>
                     </div>`).join('');
             } else {
                 c.className = 'table-container';
                 c.innerHTML = `<table class="table-view"><tr><th>Название</th><th>Выход</th><th>Потери</th><th>Цена за 1 г</th><th></th></tr>` + 
-                f.map(i => `<tr><td><b>${i.name}</b></td><td>${i.output} г</td><td>${i.loss}%</td><td style="color:var(--primary); font-weight:700;">${parseFloat(i.pricePerUnit.toFixed(3))} ₽</td><td><button class="secondary small" onclick="openDrawer('component', '${i.id}')">✎</button> <button class="danger small" onclick="deleteComponent('${i.id}')">✕</button></td></tr>`).join('') + `</table>`;
+                f.map(i => `<tr><td><b>${i.name}</b></td><td>${i.output} г</td><td>${i.loss}%</td><td class="num" style="color:var(--primary); font-weight:700;">${parseFloat(i.pricePerUnit.toFixed(3))} ₽</td><td><button class="btn-icon sm" onclick="openDrawer('component', '${i.id}')">${ICO.pen}</button> <button class="btn-icon sm danger" onclick="deleteComponent('${i.id}')">${ICO.x}</button></td></tr>`).join('') + `</table>`;
             }
         }
 
@@ -988,7 +1039,7 @@
 
         function renderTempProd() {
             const list = document.getElementById('prod-current-list');
-            list.innerHTML = tempProdComposition.map((c, i) => `<li class="comp-item"><span>${c.name} <span style="color:var(--text-muted);">(${c.qty} ${c.unit})</span></span><div><span style="font-weight:700; margin-right:12px;">${c.cost.toFixed(2)} ₽</span><button class="danger small" onclick="tempProdComposition.splice(${i},1); renderTempProd();">✕</button></div></li>`).join('');
+            list.innerHTML = tempProdComposition.map((c, i) => `<li class="comp-item"><span>${c.name} <span style="color:var(--text-muted);">(${c.qty} ${c.unit})</span></span><div><span style="font-weight:700; margin-right:12px;">${c.cost.toFixed(2)} ₽</span><button class="btn-icon sm danger" onclick="tempProdComposition.splice(${i},1); renderTempProd();">${ICO.x}</button></div></li>`).join('');
         }
 
         function saveProduct() {
@@ -1054,13 +1105,13 @@
                             <div class="item-price">${parseFloat(i.pricePerUnit.toFixed(2))} ₽</div>
                         </div>
                         <div style="display:flex; gap:16px; font-size:13px; color:var(--text-muted); margin-bottom:12px;">
-                            <span>Себест.: <b style="color:var(--text-main);">${parseFloat(i.costPerUnit.toFixed(2))} ₽</b></span>
-                            <span>Маржа: <b style="color:${color};">${i.marginPercent.toFixed(1)}%</b></span>
+                            <span>Себест.: <b class="num" style="color:var(--text-main);">${parseFloat(i.costPerUnit.toFixed(2))} ₽</b></span>
+                            <span>Маржа: <b class="num" style="color:${color};">${i.marginPercent.toFixed(1)}%</b></span>
                         </div>
-                        <div style="display:flex; gap:8px; margin-top:auto; padding-top:12px; border-top:1px dashed var(--border-color);">
-                            <button class="secondary small" onclick="openLabel('${i.id}')" style="flex:1;">🏷️ Этикетка</button>
-                            <button class="secondary small" onclick="openDrawer('product', '${i.id}')">✎</button>
-                            <button class="danger small" onclick="deleteProduct('${i.id}')">✕</button>
+                        <div style="display:flex; gap:6px; margin-top:auto; padding-top:12px; border-top:1px dashed var(--border-color);">
+                            <button class="secondary small" onclick="openLabel('${i.id}')" style="flex:1;">${ICO.tag} Этикетка</button>
+                            <button class="btn-icon sm" onclick="openDrawer('product', '${i.id}')" title="Редактировать">${ICO.pen}</button>
+                            <button class="btn-icon sm danger" onclick="deleteProduct('${i.id}')" title="Удалить">${ICO.x}</button>
                         </div>
                     </div>`;
                 }).join('');
@@ -1072,11 +1123,11 @@
                     return `<tr>
                         <td><b>${i.name}</b></td>
                         <td>${i.output} шт</td>
-                        <td>${parseFloat(i.costPerUnit.toFixed(2))} ₽</td>
-                        <td style="color:var(--primary); font-weight:700;">${parseFloat(i.pricePerUnit.toFixed(2))} ₽</td>
-                        <td><span style="background:${i.marginPercent < 20 ? 'var(--danger-soft)' : 'var(--success-soft)'}; color:${color}; padding:4px 8px; border-radius:6px; font-weight:700;">${i.marginPercent.toFixed(1)}%</span></td>
-                        <td><button class="secondary small" onclick="openLabel('${i.id}')">🏷️</button></td>
-                        <td><button class="secondary small" onclick="openDrawer('product', '${i.id}')">✎</button> <button class="danger small" onclick="deleteProduct('${i.id}')">✕</button></td>
+                        <td class="num">${parseFloat(i.costPerUnit.toFixed(2))} ₽</td>
+                        <td class="num" style="color:var(--primary); font-weight:700;">${parseFloat(i.pricePerUnit.toFixed(2))} ₽</td>
+                        <td><span class="num" style="background:${i.marginPercent < 20 ? 'var(--danger-soft)' : 'var(--success-soft)'}; color:${color}; padding:4px 8px; border-radius:6px; font-weight:700;">${i.marginPercent.toFixed(1)}%</span></td>
+                        <td><button class="btn-icon sm" onclick="openLabel('${i.id}')" title="Этикетка">${ICO.tag}</button></td>
+                        <td><button class="btn-icon sm" onclick="openDrawer('product', '${i.id}')" title="Редактировать">${ICO.pen}</button> <button class="btn-icon sm danger" onclick="deleteProduct('${i.id}')" title="Удалить">${ICO.x}</button></td>
                     </tr>`;
                 }).join('') + `</table>`;
             }
@@ -1231,8 +1282,8 @@
                             <div class="item-price">${o.revenue.toFixed(2)} ₽</div>
                         </div>
                         <div class="stock-badge" style="color:${profitColor}; justify-content: space-between;">
-                            <span>💰 Прибыль: ${o.profit.toFixed(2)} ₽</span>
-                            <button class="danger small" onclick="deleteOrder('${o.id}')">✕</button>
+                            <span>Прибыль: ${o.profit.toFixed(2)} ₽</span>
+                            <button class="btn-icon sm danger" onclick="deleteOrder('${o.id}')" title="Удалить">${ICO.x}</button>
                         </div>
                     </div>`;
                 }).join('');
@@ -1243,13 +1294,13 @@
                     const profitColor = o.profit >= 0 ? 'var(--success)' : 'var(--danger)';
                     return `
                     <tr>
-                        <td>${o.date}</td>
+                        <td class="num">${o.date}</td>
                         <td>${o.client || '—'}</td>
                         <td><b>${o.prodName}</b></td>
-                        <td>${o.qty} шт</td>
-                        <td style="color:var(--primary); font-weight:700;">${o.revenue.toFixed(2)} ₽</td>
-                        <td style="color:${profitColor}; font-weight:700;">${o.profit.toFixed(2)} ₽</td>
-                        <td><button class="danger small" onclick="deleteOrder('${o.id}')">✕</button></td>
+                        <td class="num">${o.qty} шт</td>
+                        <td class="num" style="color:var(--primary); font-weight:700;">${o.revenue.toFixed(2)} ₽</td>
+                        <td class="num" style="color:${profitColor}; font-weight:700;">${o.profit.toFixed(2)} ₽</td>
+                        <td><button class="btn-icon sm danger" onclick="deleteOrder('${o.id}')" title="Удалить">${ICO.x}</button></td>
                     </tr>`;
                 }).join('') + `</table>`;
             }
@@ -1353,13 +1404,13 @@
 
             const sales = {}; orders.forEach(o => sales[o.prodName] = (sales[o.prodName] || 0) + o.qty);
             const top = Object.entries(sales).sort((a,b) => b[1] - a[1]).slice(0,3);
-            document.getElementById('dash-top-products').innerHTML = top.length ? top.map((t, i) => `<li style="display:flex; justify-content:space-between; padding:10px 0; border-bottom:1px solid var(--border-color);"><b>${i+1}. ${t[0]}</b> <span style="font-weight:700; color:var(--primary);">${t[1]} шт</span></li>`).join('') : '<li>Пока нет продаж</li>';
+            document.getElementById('dash-top-products').innerHTML = top.length ? top.map((t, i) => `<li style="display:flex; justify-content:space-between; padding:10px 0; border-bottom:1px solid var(--border-color);"><b>${i+1}. ${t[0]}</b> <span class="num" style="font-weight:700; color:var(--primary);">${t[1]} шт</span></li>`).join('') : '<li>Пока нет продаж</li>';
             
             const lowMargin = products.filter(p => p.marginPercent < 20);
-            document.getElementById('dash-low-margin').innerHTML = lowMargin.length ? lowMargin.map(p => `<li class="alert-item alert-danger"><span>${p.name}</span> <b>${p.marginPercent.toFixed(1)}%</b></li>`).join('') : '<li style="color:var(--text-muted);">Все отлично</li>';
+            document.getElementById('dash-low-margin').innerHTML = lowMargin.length ? lowMargin.map(p => `<li class="alert-item alert-danger"><span>${p.name}</span> <b class="num">${p.marginPercent.toFixed(1)}%</b></li>`).join('') : '<li style="color:var(--text-muted);">Все отлично</li>';
             
             const lowStock = ingredients.filter(i => i.stock <= 0);
-            document.getElementById('dash-low-stock').innerHTML = lowStock.length ? lowStock.map(i => `<li class="alert-item alert-warning"><span>${i.name}</span> <b>${i.stock.toFixed(1)} ${i.unit}</b></li>`).join('') : '<li style="color:var(--text-muted);">Склад полон</li>';
+            document.getElementById('dash-low-stock').innerHTML = lowStock.length ? lowStock.map(i => `<li class="alert-item alert-warning"><span>${i.name}</span> <b class="num">${i.stock.toFixed(1)} ${i.unit}</b></li>`).join('') : '<li style="color:var(--text-muted);">Склад полон</li>';
         }
 
         // --- СПИСОК ПОКУПОК ---
@@ -1394,7 +1445,7 @@
                 res.innerHTML = '<p style="text-align:center; color:var(--danger); font-weight:bold;">Вы ничего не выбрали. Введите количество хотя бы у одного изделия.</p>';
                 document.getElementById('print-shop-btn').style.display = 'none';
             } else {
-                res.innerHTML = keys.map(k => `<div style="display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid var(--border-color);"><span>${k}</span><b style="color:var(--primary); font-size:16px;">${currentShoppingCart[k].toFixed(1)}</b></div>`).join('');
+                res.innerHTML = keys.map(k => `<div style="display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid var(--border-color);"><span>${k}</span><b class="num" style="color:var(--primary); font-size:16px;">${currentShoppingCart[k].toFixed(1)}</b></div>`).join('');
                 document.getElementById('print-shop-btn').style.display = 'inline-block';
             }
             document.getElementById('shopping-result').style.display = 'block';
@@ -1404,7 +1455,7 @@
             if (!currentShoppingCart || Object.keys(currentShoppingCart).length === 0) {
                 return showToast('Сначала сформируйте список', 'error');
             }
-            let html = '<h2>🛒 Список покупок</h2><table class="print-table"><tr><th>Ингредиент</th><th>Количество</th></tr>';
+            let html = '<h2>Список покупок</h2><table class="print-table"><tr><th>Ингредиент</th><th>Количество</th></tr>';
             for (const [name, qty] of Object.entries(currentShoppingCart)) {
                 html += `<tr><td>${name}</td><td>${qty.toFixed(1)}</td></tr>`;
             }
@@ -1460,7 +1511,6 @@
             renderIngredients(); renderComponents(); renderProducts(); renderDashboard(); renderOrders(); updateDropdowns(); updateOrderProductSelect();
         }
         
-        // Фикс даты для правильного часового пояса
         const now = new Date();
         const localDate = [now.getFullYear(), String(now.getMonth() + 1).padStart(2, '0'), String(now.getDate()).padStart(2, '0')].join('-');
         document.getElementById('order-date').value = localDate;
@@ -1515,7 +1565,6 @@
             }
         }
 
-        // Проверка статуса входа при загрузке
         auth.onAuthStateChanged(user => {
             const authScreen = document.getElementById('auth-screen');
             const mainWrapper = document.querySelector('.main-wrapper');
