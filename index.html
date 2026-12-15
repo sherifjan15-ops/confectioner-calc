@@ -406,7 +406,19 @@
                         <div class="form-group"><label>Кол-во (шт)</label><input type="number" id="order-qty" value="1" min="1" oninput="updateOrderTotal()"></div>
                         <div class="form-group"><label>Сумма заказа (₽)</label><input type="number" id="order-revenue" placeholder="0"></div>
                     </div>
-                    <button class="primary" onclick="addOrder()">Добавить заказ</button>
+
+                    <div class="section-label" style="margin-top: 12px;">Упаковка <span class="opt">опц.</span></div>
+                    <div id="order-pack-list" class="composition-box" style="display:none; margin-bottom: 12px;">
+                        <ul id="order-pack-items" style="list-style:none;"></ul>
+                    </div>
+                    <div style="display:flex; gap:16px; align-items:flex-end; flex-wrap:wrap;">
+                        <div class="form-group" style="flex:2; min-width:180px; margin-bottom:0;"><label>Упаковка</label><select id="order-pack-select"><option value="">-- Выберите --</option></select></div>
+                        <div class="form-group" style="flex:1; min-width:100px; margin-bottom:0;"><label>Кол-во</label><input type="number" id="order-pack-qty" placeholder="1"></div>
+                        <button class="secondary" onclick="addOrderPack()" style="height:48px;" title="Добавить упаковку">+</button>
+                    </div>
+                    <p style="font-size:12px; color:var(--text-muted); margin: 8px 0 4px;">Например: коробка 3×3 — 1 шт, бантик — 1 шт, открытка — 1 шт.</p>
+
+                    <button class="primary" onclick="addOrder()" style="margin-top: 12px;">Добавить заказ</button>
                 </div>
                 <div class="item-card" style="margin-top: 24px;">
                     <div onclick="toggleOrdersHistory()" style="display: flex; justify-content: space-between; align-items: center; cursor: pointer; user-select: none;">
@@ -641,6 +653,7 @@
         let searchQuery = '';
         let tempComposition = []; 
         let tempProdComposition = []; 
+        let tempOrderPack = [];
         let currentShoppingCart = {};
         let editItemId = null; 
         let showAllOrders = false; 
@@ -718,7 +731,7 @@
             ingredients: '<h4>🥑 Ингредиенты</h4><p>Ваш склад. Вносите сюда цену за упаковку и её вес. Программа сама посчитает цену за 1 грамм/мл.</p><p><b>Остаток на складе:</b> когда вы добавите заказ, программа автоматически спишет нужное количество.</p>',
             components: '<h4>🥣 Компоненты</h4><p>Это полуфабрикаты (кремы, тесто). Добавляйте в них ингредиенты из базы.</p><p><b>Выход:</b> это реальный вес готового крема на весах (например, 500г).</p>',
             products: '<h4>🎂 Изделия</h4><p>Готовая продукция. Собирайте её из компонентов и ингредиентов. Укажите наценку, чтобы узнать цену продажи.</p><p>Не забудьте заполнить срок годности и температуру для печати этикетки!</p>',
-            orders: '<h4>📊 Заказы</h4><p>Фиксация продаж. При добавлении заказа программа списывает продукты со склада и считает вашу чистую прибыль.</p>'
+            orders: '<h4>📊 Заказы</h4><p>Фиксация продаж. При добавлении заказа программа списывает продукты со склада и считает вашу чистую прибыль.</p><p><b>Упаковка:</b> добавьте коробку, бантик, открытку — они спишутся со склада и войдут в себестоимость заказа.</p>'
         };
 
         function showHelp(tabId) {
@@ -978,6 +991,7 @@
         function updateDropdowns() {
             const s1 = document.getElementById('comp-ing-select'); if(s1) s1.innerHTML = '<option value="">-- Выберите --</option>' + ingredients.map(i => `<option value="${i.id}">${i.name} ${i.brand ? '('+i.brand+')' : ''}</option>`).join('');
             const s2 = document.getElementById('prod-ing-select'); if(s2) s2.innerHTML = '<option value="">-- Выберите --</option>' + components.map(c => `<option value="comp_${c.id}">${c.name}</option>`).join('') + ingredients.map(i => `<option value="ing_${i.id}">${i.name} ${i.brand ? '('+i.brand+')' : ''}</option>`).join('');
+            updateOrderPackSelect();
         }
 
         function addToComposition() {
@@ -1218,6 +1232,54 @@
             if(prev && products.some(p => p.id === prev)) s.value = prev;
         }
 
+        function updateOrderPackSelect() {
+            const s = document.getElementById('order-pack-select');
+            if (!s) return;
+            const prev = s.value;
+            const packIngs = ingredients.filter(i => i.category === 'упаковка');
+            s.innerHTML = '<option value="">-- Выберите --</option>' + packIngs.map(i => `<option value="${i.id}">${i.name} (${parseFloat(i.pricePerUnit.toFixed(3))} ₽/${i.unit})</option>`).join('');
+            if(prev && packIngs.some(i => i.id === prev)) s.value = prev;
+        }
+
+        function addOrderPack() {
+            const id = document.getElementById('order-pack-select').value;
+            const qty = parseFloat(document.getElementById('order-pack-qty').value);
+            if (!id || !qty || qty <= 0) return;
+            const ing = ingredients.find(i => i.id === id);
+            if (!ing) return;
+            const existing = tempOrderPack.find(p => p.ingredientId === id);
+            if (existing) {
+                existing.qty = Math.round((existing.qty + qty) * 1000) / 1000;
+                existing.cost = existing.qty * ing.pricePerUnit;
+            } else {
+                tempOrderPack.push({ ingredientId: id, name: ing.name, qty, unit: ing.unit, cost: ing.pricePerUnit * qty });
+            }
+            document.getElementById('order-pack-qty').value = '';
+            renderTempOrderPack();
+        }
+
+        function renderTempOrderPack() {
+            const box = document.getElementById('order-pack-list');
+            const list = document.getElementById('order-pack-items');
+            if (!box || !list) return;
+            if (tempOrderPack.length === 0) {
+                box.style.display = 'none';
+                list.innerHTML = '';
+                return;
+            }
+            box.style.display = 'block';
+            const total = tempOrderPack.reduce((s, p) => s + p.cost, 0);
+            list.innerHTML = tempOrderPack.map((p, i) => `
+                <li class="comp-item">
+                    <span>${p.name} <span style="color:var(--text-muted);">(${p.qty} ${p.unit})</span></span>
+                    <div>
+                        <span style="font-weight:700; margin-right:12px;">${p.cost.toFixed(2)} ₽</span>
+                        <button class="btn-icon sm danger" onclick="tempOrderPack.splice(${i},1); renderTempOrderPack();">${ICO.x}</button>
+                    </div>
+                </li>
+            `).join('') + `<li class="comp-item" style="border-top:2px solid var(--border-color); font-weight:700; color:var(--primary);"><span>Упаковка итого</span><span>${total.toFixed(2)} ₽</span></li>`;
+        }
+
         function updateOrderTotal() {
             const prodId = document.getElementById('order-product-select').value;
             const qty = parseInt(document.getElementById('order-qty').value) || 1;
@@ -1239,7 +1301,9 @@
             if (!date || !prodId || !revenue || qty <= 0) return showToast('Заполните заказ', 'error');
             
             const prod = products.find(p => p.id === prodId);
-            const totalCost = prod.costPerUnit * qty;
+            const productCost = prod.costPerUnit * qty;
+            const packCost = tempOrderPack.reduce((s, p) => s + p.cost, 0);
+            const totalCost = productCost + packCost;
             const profit = revenue - totalCost;
             const outputRatio = qty / (prod.output || 1);
 
@@ -1256,7 +1320,18 @@
                 }
             });
 
-            orders.push({ id: Date.now().toString(), productId: prod.id, date, client, prodName: prod.name, qty, revenue, totalCost, profit });
+            tempOrderPack.forEach(p => {
+                const ing = ingredients.find(i => i.id === p.ingredientId);
+                if (ing) ing.stock -= p.qty;
+            });
+
+            const packaging = tempOrderPack.map(p => ({ ingredientId: p.ingredientId, name: p.name, qty: p.qty, unit: p.unit, cost: p.cost }));
+
+            orders.push({ id: Date.now().toString(), productId: prod.id, date, client, prodName: prod.name, qty, revenue, totalCost, profit, packaging });
+            
+            tempOrderPack = [];
+            renderTempOrderPack();
+            
             saveData(); renderDashboard(); showToast('Заказ добавлен');
             document.getElementById('order-client').value = ''; document.getElementById('order-revenue').value = '';
         }
@@ -1297,12 +1372,13 @@
                 c.className = 'item-grid';
                 c.innerHTML = sortedOrders.map(o => {
                     const profitColor = o.profit >= 0 ? 'var(--success)' : 'var(--danger)';
+                    const packStr = o.packaging && o.packaging.length ? ' · 📦 ' + o.packaging.map(p => p.name + '×' + p.qty).join(', ') : '';
                     return `
                     <div class="item-card">
                         <div class="item-header">
                             <div>
                                 <div class="item-title">${o.prodName} × ${o.qty}</div>
-                                <div class="item-subtitle">${o.date} · ${o.client || 'без клиента'}</div>
+                                <div class="item-subtitle">${o.date} · ${o.client || 'без клиента'}${packStr}</div>
                             </div>
                             <div class="item-price">${o.revenue.toFixed(2)} ₽</div>
                         </div>
@@ -1317,11 +1393,14 @@
                 c.innerHTML = `<table class="table-view"><tr><th>Дата</th><th>Клиент</th><th>Изделие</th><th>Кол-во</th><th>Сумма</th><th>Прибыль</th><th></th></tr>` + 
                 sortedOrders.map(o => {
                     const profitColor = o.profit >= 0 ? 'var(--success)' : 'var(--danger)';
+                    const packLine = o.packaging && o.packaging.length 
+                        ? `<span style="display:block; font-size:12px; color:var(--text-muted); font-weight:400;">📦 ${o.packaging.map(p => p.name + ' × ' + p.qty).join(', ')}</span>` 
+                        : '';
                     return `
                     <tr>
                         <td class="num">${o.date}</td>
                         <td>${o.client || '—'}</td>
-                        <td><b>${o.prodName}</b></td>
+                        <td><b>${o.prodName}</b>${packLine}</td>
                         <td class="num">${o.qty} шт</td>
                         <td class="num" style="color:var(--primary); font-weight:700;">${o.revenue.toFixed(2)} ₽</td>
                         <td class="num" style="color:${profitColor}; font-weight:700;">${o.profit.toFixed(2)} ₽</td>
@@ -1411,6 +1490,13 @@
                 });
             }
 
+            if (order.packaging && order.packaging.length) {
+                order.packaging.forEach(p => {
+                    const ing = ingredients.find(i => i.id === p.ingredientId || i.name === p.name);
+                    if (ing) ing.stock += p.qty;
+                });
+            }
+
             orders = orders.filter(o => o.id !== id);
             saveData();
             showToast('Заказ удален. Склад восстановлен!');
@@ -1446,213 +1532,4 @@
             document.getElementById('shopping-result').style.display = 'none';
             document.getElementById('shopping-modal').classList.add('show');
         }
-        function closeShoppingModal() { document.getElementById('shopping-modal').classList.remove('show'); }
-        
-        function generateShoppingList() {
-            currentShoppingCart = {};
-            products.forEach(p => {
-                const q = parseFloat(document.getElementById(`shop-${p.id}`).value) || 0;
-                if (q > 0) {
-                    const ratio = q / p.output;
-                    p.composition.forEach(item => {
-                        if (item.type === 'ing') currentShoppingCart[item.name] = (currentShoppingCart[item.name] || 0) + item.qty * ratio;
-                        else if (item.type === 'comp' && item.sourceComp) {
-                            const cRatio = ratio / (item.sourceOutput || 1);
-                            item.sourceComp.forEach(sub => currentShoppingCart[sub.name] = (currentShoppingCart[sub.name] || 0) + sub.qty * item.qty * cRatio);
-                        }
-                    });
-                }
-            });
-            const res = document.getElementById('shopping-list-items');
-            const keys = Object.keys(currentShoppingCart).sort();
-            
-            if (keys.length === 0) {
-                res.innerHTML = '<p style="text-align:center; color:var(--danger); font-weight:bold;">Вы ничего не выбрали. Введите количество хотя бы у одного изделия.</p>';
-                document.getElementById('print-shop-btn').style.display = 'none';
-            } else {
-                res.innerHTML = keys.map(k => `<div style="display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid var(--border-color);"><span>${k}</span><b class="num" style="color:var(--primary); font-size:16px;">${currentShoppingCart[k].toFixed(1)}</b></div>`).join('');
-                document.getElementById('print-shop-btn').style.display = 'inline-block';
-            }
-            document.getElementById('shopping-result').style.display = 'block';
-        }
-
-        function printShoppingList() {
-            if (!currentShoppingCart || Object.keys(currentShoppingCart).length === 0) {
-                return showToast('Сначала сформируйте список', 'error');
-            }
-            let html = '<h2>Список покупок</h2><table class="print-table"><tr><th>Ингредиент</th><th>Количество</th></tr>';
-            for (const [name, qty] of Object.entries(currentShoppingCart)) {
-                html += `<tr><td>${name}</td><td>${qty.toFixed(1)}</td></tr>`;
-            }
-            html += '</table>';
-            
-            document.getElementById('print-section').innerHTML = html;
-            window.print();
-            document.getElementById('print-section').innerHTML = '';
-        }
-
-        function exportData() {
-            const data = { ingredients, components, products, orders };
-            const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
-            const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = `confectioner_backup.json`; a.click();
-        }
-
-        function importData(e) {
-            const f = e.target.files[0]; if (!f) return;
-            const r = new FileReader();
-            r.onload = (ev) => {
-                try {
-                    const data = JSON.parse(ev.target.result);
-                    if(!data.ingredients && !data.products) return showToast('Неверный формат файла!', 'error');
-                    
-                    ingredients = data.ingredients || []; 
-                    components = data.components || []; 
-                    products = data.products || []; 
-                    orders = data.orders || [];
-                    
-                    saveData(); showToast('Данные загружены!');
-                } catch(err) { showToast('Ошибка файла', 'error'); }
-            };
-            r.readAsText(f);
-        }
-
-        function resetData() { 
-            if(confirm('Вы уверены? Все данные будут удалены из облака.')) { 
-                const user = auth.currentUser;
-                if(user) {
-                    db.collection('users').doc(user.uid).set({
-                        ingredients: [], components: [], products: [], orders: []
-                    }).then(() => {
-                        ingredients = []; components = []; products = []; orders = [];
-                        saveData();
-                        showToast('Данные удалены');
-                    });
-                }
-            } 
-        }
-
-        // --- ИНИЦИАЛИЗАЦИЯ ---
-        function renderAll() {
-            renderIngredients(); renderComponents(); renderProducts(); renderDashboard(); renderOrders(); updateDropdowns(); updateOrderProductSelect();
-        }
-        
-        const now = new Date();
-        const localDate = [now.getFullYear(), String(now.getMonth() + 1).padStart(2, '0'), String(now.getDate()).padStart(2, '0')].join('-');
-        document.getElementById('order-date').value = localDate;
-
-        // --- ЛОГИКА АВТОРИЗАЦИИ ---
-        function showError(msg) {
-            const el = document.getElementById('auth-error');
-            el.style.display = 'block';
-            el.innerText = msg;
-        }
-
-        function loginUser() {
-            const email = document.getElementById('auth-email').value;
-            const password = document.getElementById('auth-password').value;
-            if(!email || !password) return showError('Введите email и пароль');
-            
-            document.getElementById('btn-login').innerText = 'Загрузка...';
-            document.getElementById('btn-login').disabled = true;
-            
-            auth.signInWithEmailAndPassword(email, password)
-                .catch(err => {
-                    showError('Ошибка входа: неверный email или пароль');
-                })
-                .finally(() => {
-                    document.getElementById('btn-login').innerText = 'Войти';
-                    document.getElementById('btn-login').disabled = false;
-                });
-        }
-
-        function registerUser() {
-            const email = document.getElementById('auth-email').value;
-            const password = document.getElementById('auth-password').value;
-            if(!email || !password) return showError('Введите email и пароль');
-            if(password.length < 6) return showError('Пароль должен быть не менее 6 символов');
-            
-            document.getElementById('btn-register').innerText = 'Создание...';
-            document.getElementById('btn-register').disabled = true;
-            
-            auth.createUserWithEmailAndPassword(email, password)
-                .catch(err => {
-                    showError('Ошибка: ' + err.message);
-                })
-                .finally(() => {
-                    document.getElementById('btn-register').innerText = 'Зарегистрироваться';
-                    document.getElementById('btn-register').disabled = false;
-                });
-        }
-
-        function logoutUser() {
-            if(confirm('Выйти из аккаунта?')) {
-                auth.signOut();
-            }
-        }
-
-        auth.onAuthStateChanged(user => {
-            const authScreen = document.getElementById('auth-screen');
-            const mainWrapper = document.querySelector('.main-wrapper');
-            const sidebar = document.querySelector('.sidebar');
-            
-            if (user) {
-                authScreen.style.display = 'none';
-                mainWrapper.style.display = 'flex';
-                if(sidebar) sidebar.style.display = 'flex';
-                document.getElementById('auth-error').style.display = 'none';
-                
-                if (unsubscribe) unsubscribe();
-
-                unsubscribe = db.collection('users').doc(user.uid).onSnapshot(doc => {
-                    if (doc.exists) {
-                        const data = doc.data();
-                        ingredients = data.ingredients || [];
-                        components = data.components || [];
-                        products = data.products || [];
-                        orders = data.orders || [];
-                    } else {
-                        const localIng = JSON.parse(localStorage.getItem(`cp_${user.uid}_ingredients`)) || [];
-                        if (localIng.length > 0) {
-                            ingredients = localIng;
-                            components = JSON.parse(localStorage.getItem(`cp_${user.uid}_components`)) || [];
-                            products = JSON.parse(localStorage.getItem(`cp_${user.uid}_products`)) || [];
-                            orders = JSON.parse(localStorage.getItem(`cp_${user.uid}_orders`)) || [];
-                            saveData();
-                            showToast('Локальные данные перенесены в облако!');
-                        } else {
-                            const legacyIng = JSON.parse(localStorage.getItem('cp_ingredients')) || [];
-                            if(legacyIng.length > 0) {
-                                ingredients = legacyIng;
-                                components = JSON.parse(localStorage.getItem('cp_components')) || [];
-                                products = JSON.parse(localStorage.getItem('cp_products')) || [];
-                                orders = JSON.parse(localStorage.getItem('cp_orders')) || [];
-                                saveData();
-                                showToast('Старые данные перенесены в ваш аккаунт!');
-                                localStorage.removeItem('cp_ingredients');
-                            }
-                        }
-                    }
-                    renderAll();
-                }, error => {
-                    console.error("Ошибка синхронизации: ", error);
-                    showToast('Ошибка синхронизации с облаком', 'error');
-                });
-
-            } else {
-                authScreen.style.display = 'flex';
-                mainWrapper.style.display = 'none';
-                if(sidebar) sidebar.style.display = 'none';
-                
-                ingredients = []; components = []; products = []; orders = [];
-                
-                if (unsubscribe) {
-                    unsubscribe();
-                    unsubscribe = null;
-                }
-            }
-        });
-
-        renderAll();
-    </script>
-</body>
-</html>
+        function closeShoppingModal
