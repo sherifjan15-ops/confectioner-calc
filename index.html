@@ -55,11 +55,9 @@
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
         body { background-color: var(--bg-body); color: var(--text-main); display: flex; height: 100vh; overflow: hidden; font-size: 15px; transition: 0.3s; }
 
-        /* --- ИКОНКИ --- */
         .ic { width: 16px; height: 16px; flex: none; stroke: currentColor; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; vertical-align: -3px; }
         .num { font-variant-numeric: tabular-nums; }
 
-        /* --- БОКОВОЕ МЕНЮ --- */
         .sidebar { width: 260px; background-color: var(--bg-sidebar); border-right: 1px solid var(--border-color); display: flex; flex-direction: column; padding: 24px 12px; z-index: 10; transition: 0.3s; }
         .logo { font-size: 26px; justify-content: center; padding: 0 0 32px 0; font-weight: 800; color: var(--text-main); display: flex; align-items: center; gap: 10px; letter-spacing: -0.5px; font-family: 'Georgia', serif; font-style: italic; }
         .logo span { font-size: 12px; font-style: normal; font-family: 'Inter', sans-serif; margin-left: 8px; letter-spacing: 1px; color: var(--text-muted); }
@@ -67,7 +65,6 @@
         .nav-btn:hover { background-color: var(--bg-hover); color: var(--text-main); transform: translateY(-2px); }
         .nav-btn.active { background-color: var(--primary-soft); color: var(--primary); font-weight: 700; box-shadow: inset 3px 0 0 var(--primary); }
 
-        /* --- ОСНОВНАЯ ОБЛАСТЬ --- */
         .main-wrapper { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
         .top-header { height: 72px; background: var(--bg-card); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border-color); display: flex; align-items: center; justify-content: space-between; padding: 0 32px; z-index: 5; gap: 12px; }
         .search-box { position: relative; width: 350px; }
@@ -92,7 +89,6 @@
         .page-header h2 { font-size: 28px; font-weight: 800; letter-spacing: -0.5px; color: var(--text-main); font-family: 'Georgia', serif; }
         .header-actions { display: flex; gap: 12px; align-items: center; }
 
-        /* --- КНОПКИ --- */
         button { padding: 10px 20px; border: none; border-radius: var(--radius-md); font-size: 14px; font-weight: 600; cursor: pointer; transition: all 0.2s; display: inline-flex; align-items: center; justify-content: center; gap: 8px; outline: none; }
         button.primary { background: var(--primary); color: white; } 
         button.primary:hover { background: var(--primary-hover); transform: translateY(-1px); }
@@ -105,13 +101,11 @@
         button.help-btn { background: transparent; color: var(--text-muted); border: 1px solid var(--border-color); padding: 8px 16px; border-radius: 100px; font-size: 13px; }
         [data-theme="dark"] button.primary { color: #201810; }
 
-        /* Кнопка-иконка */
         .btn-icon { width: 30px; height: 30px; display: inline-flex; align-items: center; justify-content: center; padding: 0; border: 1px solid var(--border-strong); border-radius: 8px; background: var(--bg-card); color: var(--text-muted); cursor: pointer; transition: all 0.15s; flex: none; }
         .btn-icon:hover { color: var(--text-main); background: var(--bg-hover); }
         .btn-icon.danger:hover { color: var(--danger); border-color: var(--danger); background: var(--danger-soft); }
         .btn-icon.sm { width: 26px; height: 26px; border-radius: 6px; }
 
-        /* --- ДАШБОРД --- */
         .dashboard-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; margin-bottom: 24px; }
         .dash-card { background: var(--bg-card); border-radius: var(--radius-xl); padding: 24px; box-shadow: var(--shadow-md); border: 1px solid var(--border-color); }
         .dash-card h3 { font-size: 14px; color: var(--text-muted); margin-bottom: 16px; font-weight: 600; text-transform: uppercase; display: flex; align-items: center; gap: 8px; }
@@ -121,7 +115,6 @@
         .alert-danger { background: var(--danger-soft); color: var(--danger); border-left: 4px solid var(--danger); }
         .alert-warning { background: var(--warning-soft); color: var(--warning); border-left: 4px solid var(--warning); }
 
-        /* --- СЕТКА КАРТОЧЕК --- */
         .item-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
         .item-card { background: var(--bg-card); border-radius: var(--radius-xl); border: 1px solid var(--border-color); padding: 24px; box-shadow: var(--shadow-sm); transition: all 0.3s; display: flex; flex-direction: column; }
         .item-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); border-color: var(--primary); }
@@ -132,7 +125,6 @@
         .stock-badge { font-size: 13px; font-weight: 600; margin-top: auto; padding-top: 12px; border-top: 1px dashed var(--border-color); display: flex; align-items: center; justify-content: space-between; }
         .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; vertical-align: 1px; }
 
-        /* --- ТАБЛИЧНЫЙ ВИД --- */
         .table-container { background: var(--bg-card); border-radius: var(--radius-xl); border: 1px solid var(--border-color); overflow: hidden; box-shadow: var(--shadow-md); width: 100%; max-width: 100vw; overflow-x: auto; -webkit-overflow-scrolling: touch; }
         .table-view { width: 100%; border-collapse: collapse; min-width: 600px; }
         .table-view th, .table-view td { padding: 16px 24px; text-align: left; border-bottom: 1px solid var(--border-color); font-size: 14px; white-space: nowrap; }
@@ -141,7 +133,6 @@
         .table-view tr:hover td { background: var(--bg-hover); }
         .table-view td:last-child { text-align: right; display: flex; justify-content: flex-end; gap: 8px; }
 
-        /* --- ВЫЕЗЖАЮЩАЯ ПАНЕЛЬ --- */
         .drawer-overlay { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.4); z-index: 1000; opacity: 0; visibility: hidden; transition: 0.3s; backdrop-filter: blur(4px); }
         .drawer-overlay.show { opacity: 1; visibility: visible; }
         .drawer { position: fixed; top: 0; right: -650px; width: 100%; max-width: 650px; height: 100vh; background: var(--bg-card); z-index: 1001; box-shadow: -10px 0 30px rgba(0,0,0,0.1); transition: right 0.4s cubic-bezier(0.16, 1, 0.3, 1); display: flex; flex-direction: column; }
@@ -151,7 +142,6 @@
         .drawer-body { padding: 32px; overflow-y: auto; flex: 1; }
         .drawer-section { display: none; } .drawer-section.active { display: block; }
 
-        /* --- ФОРМЫ --- */
         .form-group { margin-bottom: 20px; }
         label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 8px; color: var(--text-muted); }
         input, select, textarea { width: 100%; padding: 14px 16px; border: 1px solid var(--border-strong); border-radius: var(--radius-md); font-size: 15px; outline: none; background: var(--bg-input); color: var(--text-main); transition: 0.2s; font-family: inherit; }
@@ -160,30 +150,21 @@
         .row > div { min-width: 0; }
         .row input, .row select { width: 100%; box-sizing: border-box; }
 
-        /* --- ГРУППЫ И ПОМЕТКИ В ФОРМАХ --- */
         .req { color: var(--danger); margin-left: 3px; font-weight: 700; }
         .opt { color: var(--text-light); font-weight: 400; margin-left: 5px; font-size: 11px; }
-        .section-label {
-            font-size: 11px; font-weight: 700; text-transform: uppercase;
-            letter-spacing: 0.8px; color: var(--text-muted);
-            margin: 18px 0 12px; padding-bottom: 6px;
-            border-bottom: 1px solid var(--border-color);
-        }
+        .section-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; color: var(--text-muted); margin: 18px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border-color); }
         .section-label:first-child { margin-top: 0; }
 
-        /* --- СОСТАВ --- */
         .composition-box { background: var(--bg-body); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 20px; margin-bottom: 24px; }
         .comp-item { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--border-color); font-size: 14px; font-weight: 500; }
         .comp-item:last-child { border-bottom: none; }
         .total-row { font-weight: 800; margin-top: 16px; color: var(--primary); font-size: 16px; display: flex; justify-content: space-between; border-top: 2px solid var(--border-color); padding-top: 16px; }
 
-        /* --- УВЕДОМЛЕНИЯ --- */
         .toast-container { position: fixed; bottom: 24px; right: 24px; z-index: 9999; display: flex; flex-direction: column; gap: 12px; }
         .toast { background: var(--text-main); color: var(--bg-card); padding: 16px 24px; border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); display: flex; align-items: center; gap: 12px; font-weight: 600; font-size: 14px; transform: translateY(100px); opacity: 0; transition: all 0.4s; }
         .toast.show { transform: translateY(0); opacity: 1; }
         .toast.success { border-left: 4px solid var(--success); } .toast.error { border-left: 4px solid var(--danger); }
 
-        /* --- МОДАЛЬНЫЕ ОКНА --- */
         .modal { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.6); backdrop-filter: blur(4px); z-index: 2000; display: none; justify-content: center; align-items: center; padding: 20px; }
         .modal.show { display: flex; }
         .modal-content { background: var(--bg-card); border-radius: var(--radius-xl); width: 100%; max-width: 500px; max-height: 85vh; display: flex; flex-direction: column; box-shadow: var(--shadow-lg); animation: slideUp 0.3s; }
@@ -191,13 +172,11 @@
         .modal-header h3 { font-size: 20px; font-weight: 800; font-family: 'Georgia', serif; display: flex; align-items: center; gap: 10px; }
         .modal-body { padding: 32px; overflow-y: auto; font-size: 15px; line-height: 1.7; }
         
-        /* Печать этикетки */
         .label-preview { background: #fff; color: #000; padding: 20px; border-radius: 8px; border: 2px solid #000; font-family: 'Times New Roman', serif; font-size: 14px; }
         .label-title { font-size: 20px; font-weight: bold; text-align: center; margin-bottom: 10px; text-transform: uppercase; }
         .label-subtitle { font-size: 13px; text-align: center; margin-bottom: 15px; border-bottom: 1px solid #000; padding-bottom: 10px; }
         .label-section { margin-bottom: 8px; }
 
-        /* --- АДАПТИВ --- */
         @media (max-width: 1024px) {
             .search-box { width: 250px; }
             .sidebar { width: 220px; }
@@ -244,7 +223,6 @@
 </head>
 <body>
 
-<!-- SVG-спрайт иконок -->
 <svg style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false">
     <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></symbol>
     <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
@@ -264,7 +242,6 @@
     <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M5 4h14v17l-3-2-2 2-2-2-2 2-2-2-3 2Z"/><path d="M9 9h6M9 13h4"/></symbol>
 </svg>
 
-    <!-- ЭКРАН ВХОДА -->
     <div id="auth-screen" style="display: none; position: fixed; inset: 0; background: var(--bg-body); z-index: 9999; justify-content: center; align-items: center; padding: 20px;">
         <div class="item-card" style="width: 100%; max-width: 400px; padding: 32px; text-align: center;">
             <h2 style="font-size: 24px; font-weight: 800; margin-bottom: 8px; font-family: 'Georgia', serif; font-style: italic;">Зарй</h2>
@@ -283,7 +260,6 @@
         </div>
     </div>  
 
-    <!-- БОКОВОЕ МЕНЮ -->
     <aside class="sidebar">
         <div class="logo">Зарй<span>ДЕСЕРТЫ</span></div>
         <button class="nav-btn active" onclick="switchTab('dashboard', this)">Главная</button>
@@ -298,7 +274,6 @@
     </aside>
 
     <div class="main-wrapper">
-        <!-- ВЕРХНЯЯ ПАНЕЛЬ -->
         <header class="top-header">
             <div class="search-box">
                 <span class="search-icon"><svg class="ic"><use href="#i-search"/></svg></span>
@@ -319,7 +294,6 @@
         </header>
 
         <main class="main-content">
-            <!-- ГЛАВНАЯ -->
             <section id="screen-dashboard" class="tab-content active">
                 <div class="page-header"><h2>Главная</h2></div>
                 <div class="dashboard-grid">
@@ -344,7 +318,6 @@
                 </div>
             </section>
 
-            <!-- ИНГРЕДИЕНТЫ -->
             <section id="screen-ingredients" class="tab-content">
                 <div class="page-header">
                     <h2>Ингредиенты</h2>
@@ -356,7 +329,6 @@
                 <div id="ingredients-container"></div>
             </section>
 
-            <!-- КОМПОНЕНТЫ -->
             <section id="screen-components" class="tab-content">
                 <div class="page-header">
                     <h2>Компоненты</h2>
@@ -368,7 +340,6 @@
                 <div id="components-container"></div>
             </section>
 
-            <!-- ИЗДЕЛИЯ -->
             <section id="screen-products" class="tab-content">
                 <div class="page-header">
                     <h2>Изделия</h2>
@@ -381,7 +352,6 @@
                 <div id="products-container"></div>
             </section>
 
-            <!-- ЗАКАЗЫ -->
             <section id="screen-orders" class="tab-content">
                 <div class="page-header">
                     <h2>Заказы</h2>
@@ -411,7 +381,7 @@
                     <div id="order-pack-list" class="composition-box" style="display:none; margin-bottom: 12px;">
                         <ul id="order-pack-items" style="list-style:none;"></ul>
                     </div>
-                    <div style="display:flex; gap:16px; align-items:flex-end; flex-wrap:wrap;">
+                    <div style="display:flex; gap:12px; align-items:flex-end; flex-wrap:wrap;">
                         <div class="form-group" style="flex:2; min-width:180px; margin-bottom:0;"><label>Упаковка</label><select id="order-pack-select"><option value="">-- Выберите --</option></select></div>
                         <div class="form-group" style="flex:1; min-width:100px; margin-bottom:0;"><label>Кол-во</label><input type="number" id="order-pack-qty" placeholder="1"></div>
                         <button class="secondary" onclick="addOrderPack()" style="height:48px;" title="Добавить упаковку">+</button>
@@ -434,7 +404,6 @@
                 </div>
             </section>
 
-            <!-- НАСТРОЙКИ -->
             <section id="screen-settings" class="tab-content">
                 <div class="page-header"><h2>Настройки</h2></div>
                 <div class="item-card" style="margin-bottom: 24px;">
@@ -463,7 +432,6 @@
         </main>
     </div>
 
-    <!-- ВЫЕЗЖАЮЩАЯ ПАНЕЛЬ (ФОРМА) -->
     <div class="drawer-overlay" id="drawer-overlay" onclick="closeDrawer()"></div>
     <aside class="drawer" id="form-drawer">
         <div class="drawer-header">
@@ -471,7 +439,6 @@
             <button class="btn-icon" onclick="closeDrawer()" aria-label="Закрыть"><svg class="ic"><use href="#i-x"/></svg></button>
         </div>
         <div class="drawer-body">
-            <!-- Форма Ингредиента -->
             <div id="drawer-ingredient-form" class="drawer-section">
                 <div class="section-label">Основное</div>
                 <div class="row">
@@ -493,7 +460,6 @@
                 <button class="primary" onclick="saveIngredient()" style="width: 100%; margin-top: 16px;">Сохранить</button>
             </div>
 
-            <!-- Форма Компонента -->
             <div id="drawer-component-form" class="drawer-section">
                 <div class="section-label">Основное</div>
                 <div class="row">
@@ -516,7 +482,6 @@
                 <button class="primary" onclick="saveComponent()" style="width: 100%; margin-top: 24px;">Сохранить</button>
             </div>
 
-            <!-- Форма Изделия -->
             <div id="drawer-product-form" class="drawer-section">
                 <div class="section-label">Основное</div>
                 <div class="form-group"><label>Название <span class="req">*</span></label><input type="text" id="prod-name" placeholder="Торт Наполеон"></div>
@@ -564,7 +529,6 @@
         </div>
     </aside>
 
-    <!-- МОДАЛКА: СПИСОК ПОКУПОК -->
     <div id="shopping-modal" class="modal">
         <div class="modal-content">
             <div class="modal-header"><h3><svg class="ic"><use href="#i-cart"/></svg> Список покупок</h3><button class="btn-icon" onclick="closeShoppingModal()" aria-label="Закрыть"><svg class="ic"><use href="#i-x"/></svg></button></div>
@@ -583,7 +547,6 @@
         </div>
     </div>
 
-    <!-- МОДАЛКА: ЭТИКЕТКА -->
     <div id="label-modal" class="modal">
         <div class="modal-content">
             <div class="modal-header"><h3><svg class="ic"><use href="#i-tag"/></svg> Предпросмотр этикетки</h3><button class="btn-icon" onclick="closeLabelModal()" aria-label="Закрыть"><svg class="ic"><use href="#i-x"/></svg></button></div>
@@ -596,7 +559,6 @@
         </div>
     </div>
 
-    <!-- МОДАЛКА: ЗАКУПКА -->
     <div id="purchase-modal" class="modal">
         <div class="modal-content">
             <div class="modal-header"><h3><svg class="ic"><use href="#i-box"/></svg> Закупка</h3><button class="btn-icon" onclick="closePurchaseModal()" aria-label="Закрыть"><svg class="ic"><use href="#i-x"/></svg></button></div>
@@ -612,7 +574,6 @@
         </div>
     </div>
 
-    <!-- МОДАЛКА: СПРАВКА -->
     <div id="help-modal" class="modal">
         <div class="modal-content">
             <div class="modal-header"><h3 id="help-title">Справка</h3><button class="btn-icon" onclick="closeHelp()" aria-label="Закрыть"><svg class="ic"><use href="#i-x"/></svg></button></div>
@@ -623,13 +584,11 @@
     <div id="print-section"></div>
     <div class="toast-container" id="toast-container"></div>
 
-    <!-- Подключение Firebase -->
     <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore-compat.js"></script> 
     
     <script>
-        // --- НАСТРОЙКА FIREBASE ---
         const firebaseConfig = {
             apiKey: "AIzaSyDWRETZafi4fjqRFPChhn83-5OQ9uYFfjw",
             authDomain: "confectioner-pro.firebaseapp.com",
@@ -638,17 +597,14 @@
             messagingSenderId: "235702811572",
             appId: "1:235702811572:web:2cbc5ddc5c6d83650bd0e1"
         };
-        
         firebase.initializeApp(firebaseConfig);
         const auth = firebase.auth();
         const db = firebase.firestore();
 
-        // --- ДАННЫЕ ---
         let ingredients = [];
         let components = [];
         let products = [];
         let orders = [];
-        
         let currentView = { ingredients: 'grid', components: 'grid', products: 'grid', orders: 'table' };
         let searchQuery = '';
         let tempComposition = []; 
@@ -659,73 +615,45 @@
         let showAllOrders = false; 
         let unsubscribe = null;
 
-        // --- ИКОНКИ ---
         const ICO = {
-            search: '<svg class="ic"><use href="#i-search"/></svg>',
             box: '<svg class="ic"><use href="#i-box"/></svg>',
             pen: '<svg class="ic"><use href="#i-pen"/></svg>',
             x: '<svg class="ic"><use href="#i-x"/></svg>',
-            trash: '<svg class="ic"><use href="#i-trash"/></svg>',
             tag: '<svg class="ic"><use href="#i-tag"/></svg>',
-            help: '<svg class="ic"><use href="#i-help"/></svg>',
-            printer: '<svg class="ic"><use href="#i-printer"/></svg>',
-            cart: '<svg class="ic"><use href="#i-cart"/></svg>',
-            receipt: '<svg class="ic"><use href="#i-receipt"/></svg>',
-            warning: '<svg class="ic"><use href="#i-warning"/></svg>',
             palette: '<svg class="ic"><use href="#i-palette"/></svg>',
             logout: '<svg class="ic"><use href="#i-logout"/></svg>',
             download: '<svg class="ic"><use href="#i-download"/></svg>',
-            upload: '<svg class="ic"><use href="#i-upload"/></svg>'
+            upload: '<svg class="ic"><use href="#i-upload"/></svg>',
+            printer: '<svg class="ic"><use href="#i-printer"/></svg>'
         };
 
-        // --- ТЕМЫ ---
         const THEMES = ['light', 'dark', 'kraft', 'sage'];
         function applyTheme(t) {
             document.documentElement.setAttribute('data-theme', t);
-            document.querySelectorAll('.swatch').forEach(btn => {
-                btn.classList.toggle('active', btn.dataset.theme === t);
-            });
+            document.querySelectorAll('.swatch').forEach(btn => btn.classList.toggle('active', btn.dataset.theme === t));
         }
-        function changeTheme(t) { 
-            applyTheme(t);
-            localStorage.setItem('cp_theme', t); 
-        }
+        function changeTheme(t) { applyTheme(t); localStorage.setItem('cp_theme', t); }
         function cycleTheme() {
             let current = localStorage.getItem('cp_theme') || 'light';
             let nextIndex = (THEMES.indexOf(current) + 1) % THEMES.length;
             changeTheme(THEMES[nextIndex]);
         }
-        document.querySelectorAll('.swatch').forEach(btn => {
-            btn.addEventListener('click', () => changeTheme(btn.dataset.theme));
-        });
-        const savedTheme = localStorage.getItem('cp_theme') || 'light';
-        applyTheme(savedTheme);
+        document.querySelectorAll('.swatch').forEach(btn => btn.addEventListener('click', () => changeTheme(btn.dataset.theme)));
+        applyTheme(localStorage.getItem('cp_theme') || 'light');
 
-        // --- СОХРАНЕНИЕ ---
         function saveData() {
             const user = auth.currentUser;
             if (!user) return;
-
             const uid = user.uid;
             localStorage.setItem(`cp_${uid}_ingredients`, JSON.stringify(ingredients));
             localStorage.setItem(`cp_${uid}_components`, JSON.stringify(components));
             localStorage.setItem(`cp_${uid}_products`, JSON.stringify(products));
             localStorage.setItem(`cp_${uid}_orders`, JSON.stringify(orders));
-            
-            db.collection('users').doc(uid).set({
-                ingredients: ingredients,
-                components: components,
-                products: products,
-                orders: orders
-            }).catch((error) => {
-                console.error("Ошибка сохранения: ", error);
-                showToast('Ошибка сохранения в облако', 'error');
-            });
-            
+            db.collection('users').doc(uid).set({ ingredients, components, products, orders })
+                .catch(error => { console.error("Ошибка сохранения: ", error); showToast('Ошибка сохранения в облако', 'error'); });
             renderAll();
         }
 
-        // --- СПРАВКА ---
         const helpTexts = {
             dashboard: '<h4>🏠 Главная</h4><p>Здесь отображается общая прибыль, топ-3 изделия, а также предупреждения о низкой марже и закончившемся складе.</p>',
             ingredients: '<h4>🥑 Ингредиенты</h4><p>Ваш склад. Вносите сюда цену за упаковку и её вес. Программа сама посчитает цену за 1 грамм/мл.</p><p><b>Остаток на складе:</b> когда вы добавите заказ, программа автоматически спишет нужное количество.</p>',
@@ -733,7 +661,6 @@
             products: '<h4>🎂 Изделия</h4><p>Готовая продукция. Собирайте её из компонентов и ингредиентов. Укажите наценку, чтобы узнать цену продажи.</p><p>Не забудьте заполнить срок годности и температуру для печати этикетки!</p>',
             orders: '<h4>📊 Заказы</h4><p>Фиксация продаж. При добавлении заказа программа списывает продукты со склада и считает вашу чистую прибыль.</p><p><b>Упаковка:</b> добавьте коробку, бантик, открытку — они спишутся со склада и войдут в себестоимость заказа.</p>'
         };
-
         function showHelp(tabId) {
             document.getElementById('help-title').innerText = 'Справка';
             document.getElementById('help-body').innerHTML = helpTexts[tabId];
@@ -741,7 +668,6 @@
         }
         function closeHelp() { document.getElementById('help-modal').classList.remove('show'); }
 
-        // --- УВЕДОМЛЕНИЯ ---
         function showToast(msg, type = 'success') {
             const c = document.getElementById('toast-container');
             const t = document.createElement('div');
@@ -752,17 +678,14 @@
             setTimeout(() => { t.classList.remove('show'); setTimeout(() => t.remove(), 400); }, 3000);
         }
 
-        // --- НАВИГАЦИЯ ---
         function switchTab(tabId, btn) {
             document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
             document.querySelectorAll('.nav-btn').forEach(el => el.classList.remove('active'));
             document.getElementById('screen-' + tabId).classList.add('active');
             btn.classList.add('active');
-            
             const vc = document.getElementById('view-toggle');
-            if (tabId === 'dashboard' || tabId === 'settings') {
-                vc.style.display = 'none';
-            } else {
+            if (tabId === 'dashboard' || tabId === 'settings') { vc.style.display = 'none'; }
+            else {
                 vc.style.display = 'flex';
                 const view = currentView[tabId] || 'grid';
                 document.getElementById('btn-grid').classList.toggle('active', view === 'grid');
@@ -772,7 +695,6 @@
             handleSearch('');
         }
 
-        // --- ВИД ---
         function toggleView(view) {
             const tab = document.querySelector('.tab-content.active').id.replace('screen-', '');
             if (tab === 'settings' || tab === 'dashboard') return;
@@ -791,22 +713,20 @@
             if (document.getElementById('screen-orders').classList.contains('active')) renderOrders();
         }
 
-        // --- ПАНЕЛЬ ---
         function openDrawer(type, id = null) {
             editItemId = id;
             document.getElementById('drawer-overlay').classList.add('show');
             document.getElementById('form-drawer').classList.add('show');
             document.querySelectorAll('.drawer-section').forEach(el => el.classList.remove('active'));
             document.getElementById(`drawer-${type}-form`).classList.add('active');
-            
             const title = type === 'ingredient' ? 'Ингредиент' : (type === 'component' ? 'Компонент' : 'Изделие');
             const titleGen = type === 'product' ? 'Новое' : 'Новый';
             document.getElementById('drawer-title').innerText = id ? `Редактировать ${title.toLowerCase()}` : `${titleGen} ${title.toLowerCase()}`;
-            
+
             if (type === 'ingredient') {
                 document.getElementById('ing-category').value = 'мука';
                 document.getElementById('ing-unit').value = 'г';
-                if(id) {
+                if (id) {
                     const item = ingredients.find(i => i.id === id);
                     document.getElementById('ing-name').value = item.name;
                     document.getElementById('ing-brand').value = item.brand || '';
@@ -823,10 +743,10 @@
                     document.getElementById('ing-stock').value = '';
                 }
             }
-            
+
             if (type === 'component') {
                 tempComposition = [];
-                if(id) {
+                if (id) {
                     const item = components.find(c => c.id === id);
                     document.getElementById('comp-name').value = item.name;
                     document.getElementById('comp-output').value = item.output;
@@ -839,10 +759,10 @@
                 }
                 renderTempComp();
             }
-            
+
             if (type === 'product') {
                 tempProdComposition = [];
-                if(id) {
+                if (id) {
                     const item = products.find(p => p.id === id);
                     document.getElementById('prod-name').value = item.name;
                     document.getElementById('prod-output').value = item.output;
@@ -882,7 +802,6 @@
             document.getElementById('form-drawer').classList.remove('show');
         }
 
-        // --- ИНГРЕДИЕНТЫ ---
         function saveIngredient() {
             const name = document.getElementById('ing-name').value.trim();
             const brand = document.getElementById('ing-brand').value.trim();
@@ -891,13 +810,10 @@
             let weight = parseFloat(document.getElementById('ing-weight').value);
             const unit = document.getElementById('ing-unit').value;
             let stock = parseFloat(document.getElementById('ing-stock').value) || 0;
-            
             if (!name || !price || !weight || price <= 0 || weight <= 0) return showToast('Заполните поля (Цена и Вес должны быть > 0)', 'error');
-            
             price = Math.round(price * 100) / 100;
             weight = Math.round(weight * 1000) / 1000;
             stock = Math.round(stock * 1000) / 1000;
-
             if (editItemId) {
                 const item = ingredients.find(i => i.id === editItemId);
                 Object.assign(item, { name, brand, category, price, weight, unit, stock, pricePerUnit: price / weight });
@@ -916,34 +832,23 @@
             document.getElementById('purchase-total-price').value = '';
             document.getElementById('purchase-modal').classList.add('show');
         }
-
-        function closePurchaseModal() { 
-            document.getElementById('purchase-modal').classList.remove('show'); 
-        }
+        function closePurchaseModal() { document.getElementById('purchase-modal').classList.remove('show'); }
 
         function savePurchase() {
             const item = ingredients.find(i => i.id === editItemId);
             let addQty = parseFloat(document.getElementById('purchase-qty').value);
             let addTotalPrice = parseFloat(document.getElementById('purchase-total-price').value);
-
             if (!addQty || !addTotalPrice || addQty <= 0 || addTotalPrice <= 0) return showToast('Заполните оба поля корректно', 'error');
-
             addQty = Math.round(addQty * 1000) / 1000;
             addTotalPrice = Math.round(addTotalPrice * 100) / 100;
-
             let oldTotalValue = item.stock * item.pricePerUnit;
-            if(item.stock < 0) oldTotalValue = 0;
-
+            if (item.stock < 0) oldTotalValue = 0;
             const newTotalValue = oldTotalValue + addTotalPrice;
             const newStock = item.stock + addQty;
-            
             item.pricePerUnit = newStock > 0 ? (newTotalValue / newStock) : (addTotalPrice / addQty);
             item.stock = newStock;
             item.price = Math.round(item.pricePerUnit * item.weight * 100) / 100;
-
-            saveData();
-            closePurchaseModal();
-            showToast('Закупка добавлена на склад!');
+            saveData(); closePurchaseModal(); showToast('Закупка добавлена на склад!');
         }
 
         function deleteIngredient(id) {
@@ -953,7 +858,6 @@
         function renderIngredients() {
             const c = document.getElementById('ingredients-container');
             let f = ingredients.filter(i => i.name.toLowerCase().includes(searchQuery) || (i.brand && i.brand.toLowerCase().includes(searchQuery)));
-
             if (currentView.ingredients === 'grid') {
                 c.className = 'item-grid';
                 c.innerHTML = f.map(i => {
@@ -987,11 +891,60 @@
             }
         }
 
-        // --- КОМПОНЕНТЫ ---
         function updateDropdowns() {
-            const s1 = document.getElementById('comp-ing-select'); if(s1) s1.innerHTML = '<option value="">-- Выберите --</option>' + ingredients.map(i => `<option value="${i.id}">${i.name} ${i.brand ? '('+i.brand+')' : ''}</option>`).join('');
-            const s2 = document.getElementById('prod-ing-select'); if(s2) s2.innerHTML = '<option value="">-- Выберите --</option>' + components.map(c => `<option value="comp_${c.id}">${c.name}</option>`).join('') + ingredients.map(i => `<option value="ing_${i.id}">${i.name} ${i.brand ? '('+i.brand+')' : ''}</option>`).join('');
+            const s1 = document.getElementById('comp-ing-select');
+            if (s1) s1.innerHTML = '<option value="">-- Выберите --</option>' + ingredients.map(i => `<option value="${i.id}">${i.name} ${i.brand ? '('+i.brand+')' : ''}</option>`).join('');
+            const s2 = document.getElementById('prod-ing-select');
+            if (s2) s2.innerHTML = '<option value="">-- Выберите --</option>' + components.map(c => `<option value="comp_${c.id}">${c.name}</option>`).join('') + ingredients.map(i => `<option value="ing_${i.id}">${i.name} ${i.brand ? '('+i.brand+')' : ''}</option>`).join('');
             updateOrderPackSelect();
+        }
+
+        function updateOrderPackSelect() {
+            const s = document.getElementById('order-pack-select');
+            if (!s) return;
+            const prev = s.value;
+            const packIngs = ingredients.filter(i => i.category === 'упаковка');
+            s.innerHTML = '<option value="">-- Выберите --</option>' + packIngs.map(i => `<option value="${i.id}">${i.name} (${parseFloat(i.pricePerUnit.toFixed(3))} ₽/${i.unit})</option>`).join('');
+            if (prev && packIngs.some(i => i.id === prev)) s.value = prev;
+        }
+
+        function addOrderPack() {
+            const id = document.getElementById('order-pack-select').value;
+            const qty = parseFloat(document.getElementById('order-pack-qty').value);
+            if (!id || !qty || qty <= 0) return;
+            const ing = ingredients.find(i => i.id === id);
+            if (!ing) return;
+            const existing = tempOrderPack.find(p => p.ingredientId === id);
+            if (existing) {
+                existing.qty = Math.round((existing.qty + qty) * 1000) / 1000;
+                existing.cost = existing.qty * ing.pricePerUnit;
+            } else {
+                tempOrderPack.push({ ingredientId: id, name: ing.name, qty, unit: ing.unit, cost: ing.pricePerUnit * qty });
+            }
+            document.getElementById('order-pack-qty').value = '';
+            renderTempOrderPack();
+        }
+
+        function renderTempOrderPack() {
+            const box = document.getElementById('order-pack-list');
+            const list = document.getElementById('order-pack-items');
+            if (!box || !list) return;
+            if (tempOrderPack.length === 0) {
+                box.style.display = 'none';
+                list.innerHTML = '';
+                return;
+            }
+            box.style.display = 'block';
+            const total = tempOrderPack.reduce((s, p) => s + p.cost, 0);
+            list.innerHTML = tempOrderPack.map((p, i) => `
+                <li class="comp-item">
+                    <span>${p.name} <span style="color:var(--text-muted);">(${p.qty} ${p.unit})</span></span>
+                    <div>
+                        <span style="font-weight:700; margin-right:12px;">${p.cost.toFixed(2)} ₽</span>
+                        <button class="btn-icon sm danger" onclick="tempOrderPack.splice(${i},1); renderTempOrderPack();">${ICO.x}</button>
+                    </div>
+                </li>
+            `).join('') + `<li class="comp-item" style="border-top:2px solid var(--border-color); font-weight:700; color:var(--primary);"><span>Упаковка итого</span><span>${total.toFixed(2)} ₽</span></li>`;
         }
 
         function addToComposition() {
@@ -1000,16 +953,18 @@
             if (!id || !qty || qty <= 0) return;
             const ing = ingredients.find(i => i.id === id);
             tempComposition.push({ id: Date.now().toString(), ingredientId: ing.id, name: ing.name, qty, unit: ing.unit, cost: ing.pricePerUnit * qty });
-            renderTempComp(); document.getElementById('comp-ing-qty').value = '';
+            renderTempComp();
+            document.getElementById('comp-ing-qty').value = '';
         }
 
         function renderTempComp() {
-            const list = document.getElementById('comp-current-list'); let total = 0;
-            list.innerHTML = tempComposition.map((c, i) => { 
+            const list = document.getElementById('comp-current-list');
+            let total = 0;
+            list.innerHTML = tempComposition.map((c, i) => {
                 let addWeight = c.qty;
-                if(c.unit === 'кг' || c.unit === 'л') addWeight = c.qty * 1000;
-                if(c.unit !== 'шт' && c.unit !== 'мл') total += addWeight; 
-                return `<li class="comp-item"><span>${c.name} <span style="color:var(--text-muted);">(${c.qty} ${c.unit})</span></span><div><span style="font-weight:700; margin-right:12px;">${c.cost.toFixed(2)} ₽</span><button class="btn-icon sm danger" onclick="tempComposition.splice(${i},1); renderTempComp();">${ICO.x}</button></div></li>`; 
+                if (c.unit === 'кг' || c.unit === 'л') addWeight = c.qty * 1000;
+                if (c.unit !== 'шт' && c.unit !== 'мл') total += addWeight;
+                return `<li class="comp-item"><span>${c.name} <span style="color:var(--text-muted);">(${c.qty} ${c.unit})</span></span><div><span style="font-weight:700; margin-right:12px;">${c.cost.toFixed(2)} ₽</span><button class="btn-icon sm danger" onclick="tempComposition.splice(${i},1); renderTempComp();">${ICO.x}</button></div></li>`;
             }).join('');
             document.getElementById('comp-total-weight').innerText = total.toFixed(1);
         }
@@ -1019,10 +974,8 @@
             const output = parseFloat(document.getElementById('comp-output').value);
             const loss = parseFloat(document.getElementById('comp-loss').value) || 0;
             if (!name || !output || output <= 0 || tempComposition.length === 0) return showToast('Заполните поля корректно (Выход > 0)', 'error');
-            
             const totalCost = tempComposition.reduce((s, c) => s + c.cost, 0);
             const costWithLoss = totalCost * (1 + (loss / 100));
-            
             if (editItemId) {
                 const item = components.find(c => c.id === editItemId);
                 Object.assign(item, { name, output, loss, composition: [...tempComposition], totalCost: costWithLoss, pricePerUnit: costWithLoss / output });
@@ -1037,7 +990,6 @@
         function renderComponents() {
             const c = document.getElementById('components-container');
             let f = components.filter(i => i.name.toLowerCase().includes(searchQuery));
-
             if (currentView.components === 'grid') {
                 c.className = 'item-grid';
                 c.innerHTML = f.map(i => `
@@ -1060,20 +1012,18 @@
             }
         }
 
-        // --- ИЗДЕЛИЯ ---
         function addToProductComposition() {
             const val = document.getElementById('prod-ing-select').value;
             const qty = parseFloat(document.getElementById('prod-ing-qty').value);
             if (!val || !qty || qty <= 0) return;
-            
             const [type, id] = val.split('_');
             let item;
             if (type === 'comp') item = components.find(c => c.id === id);
             else item = ingredients.find(i => i.id === id);
-            
             const cost = item.pricePerUnit * qty;
             tempProdComposition.push({ id: Date.now().toString(), sourceId: id, name: item.name, qty, unit: type === 'comp' ? 'г' : item.unit, cost: cost, type: type, sourceOutput: type === 'comp' ? item.output : 0, sourceComp: type === 'comp' ? [...item.composition] : null });
-            renderTempProd(); document.getElementById('prod-ing-qty').value = '';
+            renderTempProd();
+            document.getElementById('prod-ing-qty').value = '';
         }
 
         function renderTempProd() {
@@ -1087,34 +1037,22 @@
             const weight = parseFloat(document.getElementById('prod-weight').value) || 0;
             const markup = parseFloat(document.getElementById('prod-markup').value) || 0;
             const manualPrice = parseFloat(document.getElementById('prod-manual-price').value);
-            
             const shelfLife = document.getElementById('prod-shelf-life').value;
             const shelfUnit = document.getElementById('prod-shelf-unit').value;
             const tempMin = document.getElementById('prod-temp-min').value;
             const tempMax = document.getElementById('prod-temp-max').value;
-
             const hours = parseFloat(document.getElementById('prod-labor-hours').value) || 0;
             const rate = parseFloat(document.getElementById('prod-labor-rate').value) || 0;
             const elec = parseFloat(document.getElementById('prod-electricity').value) || 0;
             const amort = parseFloat(document.getElementById('prod-amortization').value) || 0;
-            
             if (!name || tempProdComposition.length === 0 || output <= 0) return showToast('Заполните данные корректно', 'error');
-            
             const matCost = tempProdComposition.reduce((s, c) => s + c.cost, 0);
             const totalBatchCost = matCost + (hours * rate) + elec + amort;
             const costPerUnit = totalBatchCost / output;
             let pricePerUnit = costPerUnit * (1 + (markup / 100));
-            if (!isNaN(manualPrice) && manualPrice > 0) {
-                pricePerUnit = manualPrice;
-            }
+            if (!isNaN(manualPrice) && manualPrice > 0) pricePerUnit = manualPrice;
             const marginPercent = pricePerUnit > 0 ? ((pricePerUnit - costPerUnit) / pricePerUnit) * 100 : 0;
-
-            const itemData = { 
-                name, output, weight, markup, manualPrice: manualPrice || 0, shelfLife, shelfUnit, tempMin, tempMax, 
-                laborHours: hours, laborRate: rate, electricity: elec, amortization: amort,
-                composition: [...tempProdComposition], costPerUnit, pricePerUnit, marginPercent, totalBatchCost 
-            };
-
+            const itemData = { name, output, weight, markup, manualPrice: manualPrice || 0, shelfLife, shelfUnit, tempMin, tempMax, laborHours: hours, laborRate: rate, electricity: elec, amortization: amort, composition: [...tempProdComposition], costPerUnit, pricePerUnit, marginPercent, totalBatchCost };
             if (editItemId) {
                 const item = products.find(p => p.id === editItemId);
                 Object.assign(item, itemData);
@@ -1129,7 +1067,6 @@
         function renderProducts() {
             const c = document.getElementById('products-container');
             let f = products.filter(i => i.name.toLowerCase().includes(searchQuery));
-
             if (currentView.products === 'grid') {
                 c.className = 'item-grid';
                 c.innerHTML = f.map(i => {
@@ -1172,18 +1109,16 @@
             }
         }
 
-        // --- ЭТИКЕТКА ---
         function openLabel(id) {
             const p = products.find(x => x.id === id);
             const uniqueIngs = new Map();
             p.composition.forEach(item => {
-                if(item.type === 'ing') uniqueIngs.set(item.name, (uniqueIngs.get(item.name)||0) + item.qty);
-                else if(item.type === 'comp' && item.sourceComp) {
+                if (item.type === 'ing') uniqueIngs.set(item.name, (uniqueIngs.get(item.name)||0) + item.qty);
+                else if (item.type === 'comp' && item.sourceComp) {
                     const ratio = item.qty / (item.sourceOutput || 1);
                     item.sourceComp.forEach(sub => uniqueIngs.set(sub.name, (uniqueIngs.get(sub.name)||0) + sub.qty * ratio));
                 }
             });
-            
             const sortedIngs = Array.from(uniqueIngs.entries())
                 .filter(([name]) => {
                     const ing = ingredients.find(i => i.name === name);
@@ -1191,16 +1126,9 @@
                 })
                 .sort((a, b) => b[1] - a[1])
                 .map(entry => entry[0]);
-
             const ingString = sortedIngs.join(', ');
-            
-            const formatTemp = (val) => {
-                if(!val) return '';
-                const n = Number(val);
-                return n > 0 ? `+${n}` : `${n}`;
-            };
+            const formatTemp = (val) => { if (!val) return ''; const n = Number(val); return n > 0 ? `+${n}` : `${n}`; };
             const tempStr = (p.tempMin && p.tempMax) ? `при t ${formatTemp(p.tempMin)}...${formatTemp(p.tempMax)} °C` : '';
-
             document.getElementById('label-content').innerHTML = `
                 <div class="label-title">${p.name}</div>
                 <div class="label-subtitle">Кондитерское изделие</div>
@@ -1224,60 +1152,11 @@
             document.getElementById('print-section').innerHTML = '';
         }
 
-        // --- ЗАКАЗЫ ---
         function updateOrderProductSelect() {
             const s = document.getElementById('order-product-select');
             const prev = s.value;
             s.innerHTML = '<option value="">-- Выберите --</option>' + products.map(p => `<option value="${p.id}">${p.name}</option>`).join('');
-            if(prev && products.some(p => p.id === prev)) s.value = prev;
-        }
-
-        function updateOrderPackSelect() {
-            const s = document.getElementById('order-pack-select');
-            if (!s) return;
-            const prev = s.value;
-            const packIngs = ingredients.filter(i => i.category === 'упаковка');
-            s.innerHTML = '<option value="">-- Выберите --</option>' + packIngs.map(i => `<option value="${i.id}">${i.name} (${parseFloat(i.pricePerUnit.toFixed(3))} ₽/${i.unit})</option>`).join('');
-            if(prev && packIngs.some(i => i.id === prev)) s.value = prev;
-        }
-
-        function addOrderPack() {
-            const id = document.getElementById('order-pack-select').value;
-            const qty = parseFloat(document.getElementById('order-pack-qty').value);
-            if (!id || !qty || qty <= 0) return;
-            const ing = ingredients.find(i => i.id === id);
-            if (!ing) return;
-            const existing = tempOrderPack.find(p => p.ingredientId === id);
-            if (existing) {
-                existing.qty = Math.round((existing.qty + qty) * 1000) / 1000;
-                existing.cost = existing.qty * ing.pricePerUnit;
-            } else {
-                tempOrderPack.push({ ingredientId: id, name: ing.name, qty, unit: ing.unit, cost: ing.pricePerUnit * qty });
-            }
-            document.getElementById('order-pack-qty').value = '';
-            renderTempOrderPack();
-        }
-
-        function renderTempOrderPack() {
-            const box = document.getElementById('order-pack-list');
-            const list = document.getElementById('order-pack-items');
-            if (!box || !list) return;
-            if (tempOrderPack.length === 0) {
-                box.style.display = 'none';
-                list.innerHTML = '';
-                return;
-            }
-            box.style.display = 'block';
-            const total = tempOrderPack.reduce((s, p) => s + p.cost, 0);
-            list.innerHTML = tempOrderPack.map((p, i) => `
-                <li class="comp-item">
-                    <span>${p.name} <span style="color:var(--text-muted);">(${p.qty} ${p.unit})</span></span>
-                    <div>
-                        <span style="font-weight:700; margin-right:12px;">${p.cost.toFixed(2)} ₽</span>
-                        <button class="btn-icon sm danger" onclick="tempOrderPack.splice(${i},1); renderTempOrderPack();">${ICO.x}</button>
-                    </div>
-                </li>
-            `).join('') + `<li class="comp-item" style="border-top:2px solid var(--border-color); font-weight:700; color:var(--primary);"><span>Упаковка итого</span><span>${total.toFixed(2)} ₽</span></li>`;
+            if (prev && products.some(p => p.id === prev)) s.value = prev;
         }
 
         function updateOrderTotal() {
@@ -1285,10 +1164,7 @@
             const qty = parseInt(document.getElementById('order-qty').value) || 1;
             if (!prodId) return;
             const prod = products.find(p => p.id === prodId);
-            if (prod) {
-                const total = prod.pricePerUnit * qty;
-                document.getElementById('order-revenue').value = total.toFixed(2);
-            }
+            if (prod) document.getElementById('order-revenue').value = (prod.pricePerUnit * qty).toFixed(2);
         }
 
         function addOrder() {
@@ -1297,9 +1173,7 @@
             const prodId = document.getElementById('order-product-select').value;
             const qty = parseInt(document.getElementById('order-qty').value) || 1;
             const revenue = parseFloat(document.getElementById('order-revenue').value);
-            
             if (!date || !prodId || !revenue || qty <= 0) return showToast('Заполните заказ', 'error');
-            
             const prod = products.find(p => p.id === prodId);
             const productCost = prod.costPerUnit * qty;
             const packCost = tempOrderPack.reduce((s, p) => s + p.cost, 0);
@@ -1326,14 +1200,14 @@
             });
 
             const packaging = tempOrderPack.map(p => ({ ingredientId: p.ingredientId, name: p.name, qty: p.qty, unit: p.unit, cost: p.cost }));
-
             orders.push({ id: Date.now().toString(), productId: prod.id, date, client, prodName: prod.name, qty, revenue, totalCost, profit, packaging });
-            
             tempOrderPack = [];
             renderTempOrderPack();
-            
-            saveData(); renderDashboard(); showToast('Заказ добавлен');
-            document.getElementById('order-client').value = ''; document.getElementById('order-revenue').value = '';
+            saveData();
+            renderDashboard();
+            showToast('Заказ добавлен');
+            document.getElementById('order-client').value = '';
+            document.getElementById('order-revenue').value = '';
         }
 
         function renderOrders() {
@@ -1342,9 +1216,8 @@
             const counter = document.getElementById('orders-count');
             if (counter) counter.innerText = orders.length;
             if (!c) return;
-            
             if (!orders.length) {
-                c.className = ''; 
+                c.className = '';
                 c.innerHTML = '<p style="color:var(--text-muted); font-size:14px;">Заказов пока нет</p>';
                 if (btn) btn.style.display = 'none';
                 return;
@@ -1363,10 +1236,7 @@
                     btn.style.display = 'none';
                 }
             }
-
-            if (!showAllOrders && sortedOrders.length > 20) {
-                sortedOrders = sortedOrders.slice(0, 20);
-            }
+            if (!showAllOrders && sortedOrders.length > 20) sortedOrders = sortedOrders.slice(0, 20);
 
             if (currentView.orders === 'grid') {
                 c.className = 'item-grid';
@@ -1409,11 +1279,8 @@
                 }).join('') + `</table>`;
             }
         }
-        
-        function toggleAllOrders() {
-            showAllOrders = !showAllOrders;
-            renderOrders();
-        }
+
+        function toggleAllOrders() { showAllOrders = !showAllOrders; renderOrders(); }
 
         function toggleOrdersHistory() {
             const wrapper = document.getElementById('orders-history-wrapper');
@@ -1429,18 +1296,15 @@
 
         function printSalesReport() {
             if (!orders || orders.length === 0) return showToast('Нет заказов для отчета', 'error');
-
             const totalRev = orders.reduce((s, o) => s + o.revenue, 0);
             const totalCost = orders.reduce((s, o) => s + o.totalCost, 0);
             const totalProfit = orders.reduce((s, o) => s + o.profit, 0);
-
             const productStats = {};
             orders.forEach(o => {
                 if (!productStats[o.prodName]) productStats[o.prodName] = { qty: 0, revenue: 0 };
                 productStats[o.prodName].qty += o.qty;
                 productStats[o.prodName].revenue += o.revenue;
             });
-
             let html = `
                 <div style="text-align: center; margin-bottom: 20px;">
                     <h1 style="margin-bottom: 5px;">Отчет о продажах</h1>
@@ -1462,7 +1326,6 @@
                 </table>
                 <div style="margin-top: 40px; text-align: right; font-size: 12px; color: #555;">Подпись: _________________</div>
             `;
-
             document.getElementById('print-section').innerHTML = html;
             window.print();
             document.getElementById('print-section').innerHTML = '';
@@ -1472,7 +1335,6 @@
             if (!confirm('Удалить этот заказ? Все ингредиенты вернутся на склад.')) return;
             const order = orders.find(o => o.id === id);
             if (!order) return;
-
             const prod = products.find(p => p.name === order.prodName);
             if (prod) {
                 const outputRatio = order.qty / (prod.output || 1);
@@ -1489,42 +1351,34 @@
                     }
                 });
             }
-
             if (order.packaging && order.packaging.length) {
                 order.packaging.forEach(p => {
                     const ing = ingredients.find(i => i.id === p.ingredientId || i.name === p.name);
                     if (ing) ing.stock += p.qty;
                 });
             }
-
             orders = orders.filter(o => o.id !== id);
             saveData();
             showToast('Заказ удален. Склад восстановлен!');
         }
 
-        // --- ДАШБОРД ---
         function renderDashboard() {
             const totalProfit = orders.reduce((s, o) => s + o.profit, 0);
             document.getElementById('dash-profit').innerText = totalProfit.toFixed(2) + ' ₽';
-            
             const totalRev = orders.reduce((s, o) => s + o.revenue, 0);
             const totalCost = orders.reduce((s, o) => s + o.totalCost, 0);
             document.getElementById('total-revenue').innerText = totalRev.toFixed(2) + ' ₽';
             document.getElementById('total-cost').innerText = totalCost.toFixed(2) + ' ₽';
             document.getElementById('total-profit').innerText = totalProfit.toFixed(2) + ' ₽';
-
             const sales = {}; orders.forEach(o => sales[o.prodName] = (sales[o.prodName] || 0) + o.qty);
             const top = Object.entries(sales).sort((a,b) => b[1] - a[1]).slice(0,3);
             document.getElementById('dash-top-products').innerHTML = top.length ? top.map((t, i) => `<li style="display:flex; justify-content:space-between; padding:10px 0; border-bottom:1px solid var(--border-color);"><b>${i+1}. ${t[0]}</b> <span class="num" style="font-weight:700; color:var(--primary);">${t[1]} шт</span></li>`).join('') : '<li>Пока нет продаж</li>';
-            
             const lowMargin = products.filter(p => p.marginPercent < 20);
             document.getElementById('dash-low-margin').innerHTML = lowMargin.length ? lowMargin.map(p => `<li class="alert-item alert-danger"><span>${p.name}</span> <b class="num">${p.marginPercent.toFixed(1)}%</b></li>`).join('') : '<li style="color:var(--text-muted);">Все отлично</li>';
-            
             const lowStock = ingredients.filter(i => i.stock <= 0);
             document.getElementById('dash-low-stock').innerHTML = lowStock.length ? lowStock.map(i => `<li class="alert-item alert-warning"><span>${i.name}</span> <b class="num">${i.stock.toFixed(1)} ${i.unit}</b></li>`).join('') : '<li style="color:var(--text-muted);">Склад полон</li>';
         }
 
-        // --- СПИСОК ПОКУПОК ---
         function openShoppingModal() {
             if (!products.length) return showToast('Нет изделий', 'error');
             const c = document.getElementById('shopping-inputs');
@@ -1532,4 +1386,180 @@
             document.getElementById('shopping-result').style.display = 'none';
             document.getElementById('shopping-modal').classList.add('show');
         }
-        function closeShoppingModal
+        function closeShoppingModal() { document.getElementById('shopping-modal').classList.remove('show'); }
+
+        function generateShoppingList() {
+            currentShoppingCart = {};
+            products.forEach(p => {
+                const q = parseFloat(document.getElementById(`shop-${p.id}`).value) || 0;
+                if (q > 0) {
+                    const ratio = q / p.output;
+                    p.composition.forEach(item => {
+                        if (item.type === 'ing') currentShoppingCart[item.name] = (currentShoppingCart[item.name] || 0) + item.qty * ratio;
+                        else if (item.type === 'comp' && item.sourceComp) {
+                            const cRatio = ratio / (item.sourceOutput || 1);
+                            item.sourceComp.forEach(sub => currentShoppingCart[sub.name] = (currentShoppingCart[sub.name] || 0) + sub.qty * item.qty * cRatio);
+                        }
+                    });
+                }
+            });
+            const res = document.getElementById('shopping-list-items');
+            const keys = Object.keys(currentShoppingCart).sort();
+            if (keys.length === 0) {
+                res.innerHTML = '<p style="text-align:center; color:var(--danger); font-weight:bold;">Вы ничего не выбрали. Введите количество хотя бы у одного изделия.</p>';
+                document.getElementById('print-shop-btn').style.display = 'none';
+            } else {
+                res.innerHTML = keys.map(k => `<div style="display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid var(--border-color);"><span>${k}</span><b class="num" style="color:var(--primary); font-size:16px;">${currentShoppingCart[k].toFixed(1)}</b></div>`).join('');
+                document.getElementById('print-shop-btn').style.display = 'inline-block';
+            }
+            document.getElementById('shopping-result').style.display = 'block';
+        }
+
+        function printShoppingList() {
+            if (!currentShoppingCart || Object.keys(currentShoppingCart).length === 0) return showToast('Сначала сформируйте список', 'error');
+            let html = '<h2>Список покупок</h2><table class="print-table"><tr><th>Ингредиент</th><th>Количество</th></tr>';
+            for (const [name, qty] of Object.entries(currentShoppingCart)) html += `<tr><td>${name}</td><td>${qty.toFixed(1)}</td></tr>`;
+            html += '</table>';
+            document.getElementById('print-section').innerHTML = html;
+            window.print();
+            document.getElementById('print-section').innerHTML = '';
+        }
+
+        function exportData() {
+            const data = { ingredients, components, products, orders };
+            const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+            const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = `confectioner_backup.json`; a.click();
+        }
+
+        function importData(e) {
+            const f = e.target.files[0]; if (!f) return;
+            const r = new FileReader();
+            r.onload = (ev) => {
+                try {
+                    const data = JSON.parse(ev.target.result);
+                    if (!data.ingredients && !data.products) return showToast('Неверный формат файла!', 'error');
+                    ingredients = data.ingredients || [];
+                    components = data.components || [];
+                    products = data.products || [];
+                    orders = data.orders || [];
+                    saveData(); showToast('Данные загружены!');
+                } catch(err) { showToast('Ошибка файла', 'error'); }
+            };
+            r.readAsText(f);
+        }
+
+        function resetData() {
+            if (confirm('Вы уверены? Все данные будут удалены из облака.')) {
+                const user = auth.currentUser;
+                if (user) {
+                    db.collection('users').doc(user.uid).set({ ingredients: [], components: [], products: [], orders: [] }).then(() => {
+                        ingredients = []; components = []; products = []; orders = [];
+                        saveData();
+                        showToast('Данные удалены');
+                    });
+                }
+            }
+        }
+
+        function renderAll() {
+            renderIngredients(); renderComponents(); renderProducts(); renderDashboard(); renderOrders(); updateDropdowns(); updateOrderProductSelect();
+        }
+
+        const now = new Date();
+        const localDate = [now.getFullYear(), String(now.getMonth() + 1).padStart(2, '0'), String(now.getDate()).padStart(2, '0')].join('-');
+        document.getElementById('order-date').value = localDate;
+
+        function showError(msg) {
+            const el = document.getElementById('auth-error');
+            el.style.display = 'block';
+            el.innerText = msg;
+        }
+
+        function loginUser() {
+            const email = document.getElementById('auth-email').value;
+            const password = document.getElementById('auth-password').value;
+            if (!email || !password) return showError('Введите email и пароль');
+            document.getElementById('btn-login').innerText = 'Загрузка...';
+            document.getElementById('btn-login').disabled = true;
+            auth.signInWithEmailAndPassword(email, password)
+                .catch(err => { showError('Ошибка входа: неверный email или пароль'); })
+                .finally(() => {
+                    document.getElementById('btn-login').innerText = 'Войти';
+                    document.getElementById('btn-login').disabled = false;
+                });
+        }
+
+        function registerUser() {
+            const email = document.getElementById('auth-email').value;
+            const password = document.getElementById('auth-password').value;
+            if (!email || !password) return showError('Введите email и пароль');
+            if (password.length < 6) return showError('Пароль должен быть не менее 6 символов');
+            document.getElementById('btn-register').innerText = 'Создание...';
+            document.getElementById('btn-register').disabled = true;
+            auth.createUserWithEmailAndPassword(email, password)
+                .catch(err => { showError('Ошибка: ' + err.message); })
+                .finally(() => {
+                    document.getElementById('btn-register').innerText = 'Зарегистрироваться';
+                    document.getElementById('btn-register').disabled = false;
+                });
+        }
+
+        function logoutUser() { if (confirm('Выйти из аккаунта?')) auth.signOut(); }
+
+        auth.onAuthStateChanged(user => {
+            const authScreen = document.getElementById('auth-screen');
+            const mainWrapper = document.querySelector('.main-wrapper');
+            const sidebar = document.querySelector('.sidebar');
+            if (user) {
+                authScreen.style.display = 'none';
+                mainWrapper.style.display = 'flex';
+                if (sidebar) sidebar.style.display = 'flex';
+                document.getElementById('auth-error').style.display = 'none';
+                if (unsubscribe) unsubscribe();
+                unsubscribe = db.collection('users').doc(user.uid).onSnapshot(doc => {
+                    if (doc.exists) {
+                        const data = doc.data();
+                        ingredients = data.ingredients || [];
+                        components = data.components || [];
+                        products = data.products || [];
+                        orders = data.orders || [];
+                    } else {
+                        const localIng = JSON.parse(localStorage.getItem(`cp_${user.uid}_ingredients`)) || [];
+                        if (localIng.length > 0) {
+                            ingredients = localIng;
+                            components = JSON.parse(localStorage.getItem(`cp_${user.uid}_components`)) || [];
+                            products = JSON.parse(localStorage.getItem(`cp_${user.uid}_products`)) || [];
+                            orders = JSON.parse(localStorage.getItem(`cp_${user.uid}_orders`)) || [];
+                            saveData();
+                            showToast('Локальные данные перенесены в облако!');
+                        } else {
+                            const legacyIng = JSON.parse(localStorage.getItem('cp_ingredients')) || [];
+                            if (legacyIng.length > 0) {
+                                ingredients = legacyIng;
+                                components = JSON.parse(localStorage.getItem('cp_components')) || [];
+                                products = JSON.parse(localStorage.getItem('cp_products')) || [];
+                                orders = JSON.parse(localStorage.getItem('cp_orders')) || [];
+                                saveData();
+                                showToast('Старые данные перенесены в ваш аккаунт!');
+                                localStorage.removeItem('cp_ingredients');
+                            }
+                        }
+                    }
+                    renderAll();
+                }, error => {
+                    console.error("Ошибка синхронизации: ", error);
+                    showToast('Ошибка синхронизации с облаком', 'error');
+                });
+            } else {
+                authScreen.style.display = 'flex';
+                mainWrapper.style.display = 'none';
+                if (sidebar) sidebar.style.display = 'none';
+                ingredients = []; components = []; products = []; orders = [];
+                if (unsubscribe) { unsubscribe(); unsubscribe = null; }
+            }
+        });
+
+        renderAll();
+    </script>
+</body>
+</html>
