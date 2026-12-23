@@ -147,17 +147,6 @@ function labelHtml(p,halal){const m=new Map;for(const [key,q]of expand(data,p,p.
 const labelStore=(key,fallback)=>{try{return JSON.parse(localStorage.getItem('zari_labels_'+key))??fallback}catch{return fallback}};
 const labelSave=(key,value)=>{try{localStorage.setItem('zari_labels_'+key,JSON.stringify(value))}catch{}};
 function labelNow(){let d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,16)}
-function labelExpiry(p,raw){
- let d=new Date(raw),v=Number(p.shelfLife),u=p.shelfUnit||'часов';
- if(!Number.isFinite(d.getTime())||!Number.isFinite(v)||v<=0)return '';
- if(u==='месяцев'){if(!Number.isInteger(v))return '';let day=d.getDate();d.setDate(1);d.setMonth(d.getMonth()+v);let last=new Date(d.getFullYear(),d.getMonth()+1,0).getDate();d.setDate(Math.min(day,last))}
- else if(u==='суток')d.setTime(d.getTime()+v*86400000);
- else if(u==='часов')d.setTime(d.getTime()+v*3600000);
- else return '';
- if(!Number.isFinite(d.getTime())||d.getFullYear()>9999)return '';
- return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,16)
-}
-function labelDate(raw){return raw?raw.slice(0,10).split('-').reverse().join('.')+' '+raw.slice(11,16):'________'}
 function labelDims(){
  let size=$('labelsize').value,land=$('labelOrientation').value==='landscape';
  if(size==='a4')return [210,297];
@@ -173,18 +162,15 @@ function updateLabelPreview(){
 }
 function refreshLabel(){
  const p=find(data.products,$('printable').dataset.id);
- $('printable').innerHTML=labelHtml(p,$('halal').checked).replace('Дата изготовления: ________',
- 'Дата изготовления: '+esc(labelDate($('labelMade').value))+'<p>Годен до: '+esc(labelDate($('labelExpiry').value))+'</p>');
+ $('printable').innerHTML=labelHtml(p,$('halal').checked);
  updateLabelPreview()
 }
 function label(id){
- const p=find(data.products,id),profile=labelStore('profile',{size:'58x60',orientation:'portrait'}),made=labelNow();
+ const p=find(data.products,id),profile=labelStore('profile',{size:'58x60',orientation:'portrait'});
  const on=read('halal')==='1';
  modal('Этикетка',`<div id="printable" data-kind="label" data-id="${esc(p.id)}" hidden>${labelHtml(p,on)}</div>
  <div class="fields"><label>Размер<select id="labelsize">${labelSizes.filter(([k])=>k!=='a4').map(([k,t])=>`<option value="${k}" ${k===profile.size?'selected':''}>${t}</option>`).join('')}</select></label>
  <label>Ориентация<select id="labelOrientation"><option value="portrait">Книжная</option><option value="landscape" ${profile.orientation==='landscape'?'selected':''}>Альбомная</option></select></label>
- <label>Изготовлено<input id="labelMade" type="datetime-local" value="${made}"></label>
- <label>Годен до<input id="labelExpiry" type="datetime-local" value="${labelExpiry(p,made)}"></label>
  <label>Количество копий<input id="labelCopies" type="number" min="1" max="500" step="1" value="1"></label></div>
  <label class="check"><input type="checkbox" id="halal" ${on?'checked':''}> Отметка «Халяль»</label>
  <div class="label-editor-preview"><div class="label" id="labelPreview"></div></div>
@@ -207,8 +193,6 @@ function printLabels(html,size,orientation,copies,remember=true){
 let labelPrintProfile=null;
 function printFromEditor(){
  const size=$('labelsize').value,orientation=$('labelOrientation').value,copies=Number($('labelCopies').value);
- if(!$('labelMade').value||!$('labelExpiry').value)throw Error('Укажите даты изготовления и окончания срока');
- if(new Date($('labelExpiry').value)<=new Date($('labelMade').value))throw Error('Срок годности должен быть позже даты изготовления');
  labelSave('profile',{size,orientation});let profiles=labelStore('orientations',{});profiles[size]=orientation;labelSave('orientations',profiles);refreshLabel();
  printLabels($('printable').innerHTML,size,orientation,copies)
 }
@@ -220,11 +204,6 @@ function repeatLabel(i){
  const r=labelStore('history',[])[Number(i)];if(!r)throw Error('Запись не найдена');
  if(confirm('Повторить этикетки с прежними датами?'))printLabels(r.html,r.size,r.orientation,r.copies,false)
 }
-document.addEventListener('input',e=>{
- if(!($('labelPreview')&&$('printable')?.dataset.kind==='label'))return;
- if(e.target.id==='labelMade'){const p=find(data.products,$('printable').dataset.id);$('labelExpiry').value=labelExpiry(p,e.target.value)}
- if(['labelMade','labelExpiry'].includes(e.target.id))refreshLabel()
-});
 document.addEventListener('change',e=>{
  if(!$('labelPreview'))return;
  if(e.target.id==='labelsize')$('labelOrientation').value=labelStore('orientations',{})[e.target.value]||'portrait';if(['labelsize','labelOrientation'].includes(e.target.id)){labelSave('profile',{size:$('labelsize').value,orientation:$('labelOrientation').value});updateLabelPreview()}
