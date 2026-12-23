@@ -53,6 +53,14 @@ html.thermal,html.thermal body{background:#fff!important}html.thermal #paper .la
 .label .halal{border:0;border-radius:0;padding:0;display:flex;width:max-content;margin:0 auto .4em}
 .label .halal img,html.thermal #paper .label .halal img{display:block;width:9mm;height:9mm;object-fit:contain}
 html.thermal #paper .label .halal{border:0;padding:0;margin-bottom:.4em}
+</style><style>
+.label-heading{display:grid;grid-template-columns:10mm minmax(0,1fr) 10mm;align-items:center;gap:.5mm;width:100%}
+.label-heading .label-heading-text{grid-column:2;grid-row:1;text-align:center;min-width:0}
+.label-heading .halal{grid-row:1;margin:0!important;justify-self:center}
+.label-heading.mark-left .halal{grid-column:1}
+.label-heading.mark-right .halal{grid-column:3}
+.label-heading.narrow-heading{grid-template-columns:7mm minmax(0,1fr) 7mm}
+.label-heading.narrow-heading .halal img{width:6mm;height:6mm}
 </style></head><body>
 <div id="gate" class="gate card"><div id="gateBrand" class="brand-lockup"></div><div id="status">Подключение к Firebase…</div><form id="login" class="stack" hidden><label>Email<input type="email" id="email" autocomplete="username" required></label><label>Пароль<input type="password" id="password" minlength="6" autocomplete="current-password" required></label><button class="primary">Войти</button><button value="register">Зарегистрироваться</button></form><div id="rescue"></div></div>
 <div id="app" hidden><aside><div id="sideBrand" class="brand-lockup"></div><nav id="nav"></nav></aside><div><header class="bar"><div id="headerBrand" class="brand-lockup"></div><input id="search" type="search" placeholder="Поиск по разделу" aria-label="Поиск"><div id="views" class="row"></div><small id="sync" role="status"></small></header><main id="main" class="stack"></main></div></div>
@@ -168,7 +176,13 @@ function refreshLabel(){
  const p=find(data.products,$('printable').dataset.id);
  $('printable').innerHTML=labelHtml(p,$('halal').checked);
  const mark=$('printable').querySelector('.halal');
- if(mark){const pos=$('halalPosition').value;mark.style.marginLeft=pos==='left'?'0':'auto';mark.style.marginRight=pos==='right'?'0':'auto'}
+ if(mark){
+   const pos=$('halalPosition').value,body=mark.parentElement,brand=body.querySelector('.brand'),title=body.querySelector('h2');
+   const heading=document.createElement('div');heading.className='label-heading '+(pos==='left'?'mark-left':'mark-right');
+   const words=document.createElement('div');words.className='label-heading-text';
+   body.insertBefore(heading,mark);words.append(brand,title);heading.append(mark,words);
+   if(labelDims()[0]<=30)heading.classList.add('narrow-heading')
+ }
  updateLabelPreview()
 }
 function label(id){
@@ -180,12 +194,12 @@ function label(id){
  <label>Количество копий<input id="labelCopies" type="number" min="1" max="500" step="1" value="1"></label></div>
  <label class="check"><input type="checkbox" id="halal" ${on?'checked':''}> Отметка «Халяль»</label>
  <label>Положение знака<select id="halalPosition">
-<option value="left">Слева</option><option value="center">По центру</option><option value="right">Справа</option>
+<option value="left">Слева</option><option value="right">Справа</option>
 </select></label><div class="label-editor-preview"><div class="label" id="labelPreview"></div></div>
  <small id="labelWarning" class="bad"></small>
  <p><small>Размер и ориентация сохраняются в этом браузере. В драйвере принтера выставьте тот же размер, масштаб 100% и поля «нет».</small></p>
  <div class="row"><button class="primary" data-a="labelPrint">Печать</button><button data-a="labelHistory">История печати</button></div>`);
- $('halalPosition').value=labelStore('halalPosition','center');
+ $('halalPosition').value=labelStore('halalPosition','right')==='left'?'left':'right';
  refreshLabel()
 }
 function printLabels(html,size,orientation,copies,remember=true){
@@ -215,7 +229,7 @@ function repeatLabel(i){
 }
 document.addEventListener('change',e=>{
  if(!$('labelPreview'))return;
- if(e.target.id==='labelsize')$('labelOrientation').value=labelStore('orientations',{})[e.target.value]||'portrait';if(e.target.id==='halalPosition'){labelSave('halalPosition',e.target.value);refreshLabel()}if(['labelsize','labelOrientation'].includes(e.target.id)){labelSave('profile',{size:$('labelsize').value,orientation:$('labelOrientation').value});updateLabelPreview()}
+ if(e.target.id==='labelsize')$('labelOrientation').value=labelStore('orientations',{})[e.target.value]||'portrait';if(e.target.id==='halalPosition'){labelSave('halalPosition',e.target.value);refreshLabel()}if(['labelsize','labelOrientation'].includes(e.target.id)){labelSave('profile',{size:$('labelsize').value,orientation:$('labelOrientation').value});refreshLabel()}
 });
 
 function shop(){check(data.products.length,'Сначала создайте изделие');modal('Список покупок','<form id="shopping"><p>Введите количество в штуках</p><div class="fields">'+data.products.map((p,j)=>field('shop'+j,esc(p.name),0,'number',false,'1')).join('')+'</div>'+submit('Рассчитать')+'</form>')}
